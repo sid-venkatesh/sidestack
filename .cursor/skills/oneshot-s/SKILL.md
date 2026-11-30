@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 # oneshot-s
 
-Kit **1.9.0**. Index: `docs/HARNESS.md`. Pins: `harness/LOCAL.md` (per project).
+Kit **1.9.0**. Index: `docs/HARNESS.md` when present (sidestack kit repo); else project README. Pins: `harness/LOCAL.md` (per project).
 
 This is the main entry. `/setup-s`, `/plan-s`, `/build-s`, `/loop-review-fix-s`, `/review-s`, `/fix-s`, `/docs-update-s`, and `/pr-s` also work alone.
 

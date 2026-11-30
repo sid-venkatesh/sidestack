@@ -9,6 +9,7 @@
 ## 1.9.0 — 2026-12-01
 
 - **Layout (pstack-style):** canonical `skills/`, `rules/`, `docs/`; `npm run sync:cursor` → `.cursor/`; per-app pins still `harness/LOCAL.md`. Install docs: `docs/HARNESS.md`.
+- **Rule paths:** `sidestack.mdc` and oneshot use `.cursor/skills/` + optional `docs/HARNESS` so app installs without the kit repo tree.
 
 ## 1.8.3 — 2026-12-01
 
