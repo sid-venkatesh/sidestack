@@ -15,7 +15,7 @@ Forked from the Sid personal-site kit 3.3 and generalized for any repo. Index: [
    - `.cursor/rules/sidestack.mdc`
    - `harness/HARNESS.md` and `harness/JOURNAL.md`
 2. Copy [`harness/LOCAL.example.md`](harness/LOCAL.example.md) → `harness/LOCAL.md` and fill in your tree, toolchain, and don’t-dos.
-3. Run **`/setup-s`** once (or let **`/oneshot-s`** run it) — pick your Cursor plan and plan / build / review models; saved in `~/.cursor/rules/sidestack-setup.mdc`.
+3. Run **`/setup-s`** once (or let **`/oneshot-s`** run it) — Cursor plan, model slots, **`review count`** (1 by default; 2 only if you opt in on Premium+); saved in `~/.cursor/rules/sidestack-setup.mdc`.
 4. Invoke **`/oneshot-s`** from the `/` menu before your message (so the skill attaches).
 
 ## Example
@@ -37,8 +37,8 @@ Questions and read-only tasks: same skill — it stops after **`/plan-s`** with 
 | Skill | Role |
 |-------|------|
 | `/oneshot-s` | Router |
-| `/setup-s` | Cursor plan; saves plan, build, and review model slots |
-| `/plan-s` | Scope and done-when |
+| `/setup-s` | Cursor plan; plan/build/review slots and **`review count`** |
+| `/plan-s` | Task shape, PR list, done-when, proof |
 | `/build-s` | Implement |
 | `/loop-review-fix-s` | Loop review then fix until clean or stop |
 | `/review-s` | One adversarial review pass |
@@ -49,14 +49,14 @@ Questions and read-only tasks: same skill — it stops after **`/plan-s`** with 
 ## Principles
 
 - **Separate jobs, fresh intent** — plan does not implement; build does not review; review does not author.
-- **Adversarial review** — `/loop-review-fix-s` or `/review-s` + `/fix-s`; max 3 review passes; same premise twice stops the loop.
-- **Toolchain on PR** — keep review/fix loops cheap.
+- **Adversarial review** — `/loop-review-fix-s` or `/review-s` + `/fix-s`; max 3 passes; second reviewer only when setup saved `review count: 2` (not on docs-only passes).
+- **Minimum spend** — rigor in plan and review matches **Done when** (pstack-grade when stakes need it); build/lint/tests mainly on **`/pr-s`** per `harness/LOCAL.md`.
 - **Smallest change** that meets Done when.
 
-## Roadmap (public)
+## Attribution
 
-Evolve toward rigorous, token-aware workflows (inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack)) using **this** skill set first — prove behavior, root-cause fixes, task shape without skill sprawl. Per-subscription model routing comes later.
+Procedure detail inside the skills (plan shapes, build steps, evidence review, principles) is **adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack)** by Lauren Tan (MIT). sidestack rewrites that material for nine skills, Cursor plan budgets, and `review count` — it does not ship the pstack plugin.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). pstack is MIT; retain its attribution when you borrow from it.

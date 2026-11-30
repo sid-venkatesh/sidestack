@@ -6,6 +6,20 @@
 
 ---
 
+## 1.8.2 — 2026-12-01
+
+- **Review rigor:** plan-s emits depth for substantive shapes; oneshot asks once before loop if setup is leaner; loop does not downgrade mixed code+docs diffs.
+- Loop pass-1: second reviewer rules when `review count: 2`; premise tracked across passes for stop rule.
+
+## 1.8.1 — 2026-12-01
+
+- **Spend stance:** minimum spend that meets **Done when** (pstack-grade when stakes need it), not cheap globally — `principles.md`, `setup-s`, `HARNESS.md`, `sidestack.mdc`, README.
+
+## 1.8 — 2026-12-01
+
+- **Pstack-grade interiors** (MIT-adapted; README attribution): plan **task shape**, build procedure files, `oneshot-s/principles.md`.
+- **`review count`** in setup (1 or 2); pass-1 dual review only when count is 2 and not docs-only; one subagent at a time.
+
 ## 1.7.1 — 2026-12-01
 
 - Rename **`/review-fix-s`** → **`/loop-review-fix-s`**.

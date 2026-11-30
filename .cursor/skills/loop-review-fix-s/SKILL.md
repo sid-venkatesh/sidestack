@@ -12,37 +12,55 @@ disable-model-invocation: true
 
 `/review-s` and `/fix-s` still work alone. This skill runs the loop for you.
 
+Read [principles.md](../oneshot-s/principles.md) for evidence and budget rules.
+
 ## 0. Brief
 
-You need a frozen **goal** (one line), **done-when**, and **proof** from plan-s. If the user invoked this skill alone, restate what you have or ask once for what is missing.
+Frozen **goal**, **done-when**, **proof**, **task shape**, and **Review rigor** (plus **review rigor waived** if oneshot set it) from plan-s / orchestrator. If invoked alone, restate or ask once for what is missing.
 
 Do not shrink done-when between passes.
 
-## 1. Slots
+## 1. Budget
 
-Read `~/.cursor/rules/sidestack-setup.mdc`.
+Read `~/.cursor/rules/sidestack-setup.mdc` for **`review`**, **`review place`**, **`review count`**.
 
-- **review-s** — **`review`** + **`review place`**. Fresh subagent: only goal, done-when, proof, and `git diff`. No build narrative. Slug on subagent when `review` is not **inherit**.
-- **fix-s** — **`build`** slot.
+- **review-s** — review slot + review place. Fresh subagent gets only: goal, done-when, proof, `git diff`. No build narrative.
+- **fix-s** — **build** slot.
+- **review count** defaults to **1** if the line is missing.
 
-See **Run a slot** in `oneshot-s/SKILL.md` if a subagent is required.
+**Docs-only** applies only when **every** change in scope is docs, harness markdown, or skills prose—then force **review count: 1** for this loop even if setup says 2. Mixed product-code + docs diffs follow plan **Review rigor** and setup; do not skim code because part of the PR is markdown.
+
+If the brief includes **review rigor waived**, pass 1 may stay at one reviewer; say so in the report. Waive does not excuse skipping evidence on product code.
+
+One subagent at a time.
 
 ## 2. Loop
 
-You own the todos. The user does not call review-s and fix-s by hand.
+You own the todos.
 
-Each **review pass:**
+### Review pass structure
 
-1. Read and follow `review-s`.
-2. **No findings** → exit **clean**. Report and stop the loop.
-3. Surviving high/medium **yes** rows → read and follow `fix-s`, then another review pass.
+**Pass 1** when `review count` is **2** and not docs-only:
 
-**Stop without clean:**
+1. Run **review-s** once (first reviewer).
+2. Run **review-s** again (second reviewer). When **`review place: fresh subagent`**, second leg is a **fresh** subagent with the same brief inputs. When **same chat**, new turn with goal, done-when, proof, and `git diff` only—no build narrative (weaker independence).
+3. Merge finding tables: keep a row only if **at least one** pass showed it with evidence. Drop duplicates.
+
+**Pass 1** when `review count` is **1** (or docs-only):
+
+1. Run **review-s** once.
+
+**Any pass:**
+
+- **No findings** → exit **clean**.
+- Surviving high/medium **yes** rows → **fix-s**, then another review pass.
+
+**Pass 2 and 3:** always **one** reviewer (fresh if setup says fresh subagent), even when `review count` was 2 on pass 1. Do not re-litigate with a panel after a fix.
+
+### Stop without clean
 
 - **3** review passes and findings remain → report open rows. Do not ship.
-- The same **premise** fails twice → name the premise and stop.
-
-Track the premise each pass uses for "done." If two consecutive reviews disprove the same premise, that counts as two fails on the same premise.
+- Same **premise** fails twice → name the premise and stop. Track the premise each review pass uses for "done"; two consecutive passes disproving the same premise counts as two fails on that premise.
 
 ## 3. Report
 
@@ -50,6 +68,7 @@ Track the premise each pass uses for "done." If two consecutive reviews disprove
 |-------|--------|
 | Outcome | **clean** / **stopped** |
 | Review passes | count |
+| Reviewers used | 1 or 2 on pass 1 |
 | Premise | if stopped on premise |
 | Open findings | if stopped on cap |
 
