@@ -1,0 +1,79 @@
+---
+name: oneshot-s
+description: >-
+  sidestack main entry. Runs plan through PR for one goal, or answers a
+  read-only question. Child skills can be invoked alone. Not Cursor /goal
+  or /review.
+disable-model-invocation: true
+---
+
+# oneshot-s
+
+Kit **1.9.0**. Index: `docs/HARNESS.md`. Pins: `harness/LOCAL.md` (per project).
+
+This is the main entry. `/setup-s`, `/plan-s`, `/build-s`, `/loop-review-fix-s`, `/review-s`, `/fix-s`, `/docs-update-s`, and `/pr-s` also work alone.
+
+Read [principles.md](./principles.md) when a phase needs a named rule.
+
+## Call a child
+
+A phase runs only after you Read the phase skill and follow it. **Cursor:** `.cursor/skills/<phase>/SKILL.md`. **Canonical source:** `skills/<phase>/SKILL.md` (edit there; run `npm run sync:cursor` in this repo). Do not run from memory. Do not skip a phase. The next phase starts only when this phase's exit is true.
+
+You create the todo list. After the fit is **Sure**, write one todo per phase for this PR, then add build checklist items from plan-s **task shape** (from `build-s/<shape>.md` headings). Mark todos yourself. Freeze goal, done-when, proof, task shape, and **Review rigor** from plan-s.
+
+| Phase | Exit |
+|-------|------|
+| setup-s | Saved setup file with review count |
+| plan-s | Fit, task shape, done-when, PR list |
+| build-s | This PR's done-when met; files and gaps listed |
+| loop-review-fix-s | **clean** or **stopped** |
+| docs-update-s | Goal pass or fail; docs touched or **none** |
+| pr-s | PR URL, proof on the PR |
+
+## Run a slot
+
+Read `~/.cursor/rules/sidestack-setup.mdc` for `plan`, `build`, `review`, `review place`, `review count`.
+
+- **inherit** — run that phase in this chat, following the phase skill.
+- **Any other value** — one subagent with that slug and the phase brief only. Never pass the build narrative to review.
+
+| Phase | Slot line |
+|-------|-----------|
+| plan-s | `plan` |
+| build-s | `build` |
+| loop-review-fix-s | see that skill |
+
+One subagent at a time.
+
+## 0. Setup
+
+On a ship run, Read and follow `setup-s` before plan-s. Read-only skips setup; plan in this chat with **inherit**.
+
+## 1. Fit
+
+Read and follow `plan-s` on the **plan** slot.
+
+- **Sure, one PR** — ship loop once.
+- **Sure, several PRs** — run the loop for PR 1 only; next PR after the previous PR URL exists.
+- **Not sure** — stop. No build.
+
+## Ship loop (this PR)
+
+1. `build-s` on the **build** slot (reads `build-s/<shape>.md`).
+2. **Review rigor gate** — if plan-s set **Review rigor:** `review count: 2` + fresh subagent, read setup. When setup has `review count: 1` and/or `review place: same chat`, **ask once**: run **`/setup-s`** now to bump (user is changing setup), or **waive** lean review for this PR only. If they choose bump, Read and follow `setup-s` before the loop. If they waive explicitly, pass **review rigor waived** in the loop brief. Do not skip the ask on substantive code unless plan omitted **Review rigor** (legacy plan).
+3. `loop-review-fix-s` with frozen brief + task shape (+ waived flag if any).
+4. **clean** → `docs-update-s`, then `pr-s`. **stopped** → report; no PR.
+
+## Read-only
+
+**Task shape look** from plan-s: answer and stop.
+
+## Bar
+
+Smallest change that meets done-when. Production-ready for that change. See principles.md.
+
+UI when unspecified: repo components or shadcn. No new design system in this kit.
+
+## Safety
+
+No push to `main`, no merge, no deploy unless the human asks this turn. Follow `harness/LOCAL.md`.

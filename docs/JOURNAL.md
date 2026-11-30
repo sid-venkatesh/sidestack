@@ -6,6 +6,10 @@
 
 ---
 
+## 1.9.0 — 2026-12-01
+
+- **Layout (pstack-style):** canonical `skills/`, `rules/`, `docs/`; `npm run sync:cursor` → `.cursor/`; per-app pins still `harness/LOCAL.md`. Install docs: `docs/HARNESS.md`.
+
 ## 1.8.3 — 2026-12-01
 
 - **README:** public showcase — why table, quick try, flow diagram, what’s new, maintainership CTA.

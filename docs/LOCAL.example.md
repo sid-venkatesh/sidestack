@@ -2,7 +2,7 @@
 
 Repo-specific pins. Shared skills read this file; they do **not** hard-code framework or host.
 
-**Cursor setup (once per machine):** run **`/setup-s`**; plan, build, review slots, and **`review count`** are saved in `~/.cursor/rules/sidestack-setup.mdc`, not in this repo.
+**Cursor setup (once per machine):** run **`/setup-s`**; plan, build, review slots, and **`review count`** are saved in `~/.cursor/rules/sidestack-setup.mdc`, not in this repo. Kit source lives in `skills/` on the sidestack repo; your app gets `.cursor/skills/` from copy or sync.
 
 ## Identity
 

@@ -25,7 +25,7 @@ No secrets in commit. **Never** `git push origin main`. **Never** merge unless h
 
 ## 3. Stage this pass
 
-`git status`; stage files for **this pass**. Kit passes include `.cursor/skills/*-s`, `.cursor/rules/sidestack.mdc`, `harness/`. Do not commit `.env` or secrets.
+`git status`; stage files for **this pass**. **Kit repo passes:** `skills/`, `rules/`, `docs/`, `scripts/`, then run **`npm run sync:cursor`** and stage `.cursor/` if this repo ships the generated tree. **App repo passes:** `.cursor/skills/`, `.cursor/rules/`, project docs. Do not commit `.env` or secrets.
 
 ## 4. Open PR
 

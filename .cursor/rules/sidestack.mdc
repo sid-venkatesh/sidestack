@@ -3,13 +3,13 @@ description: sidestack agent defaults
 alwaysApply: true
 ---
 
-sidestack kit: `/oneshot-s` and `setup-s` … `pr-s` in `.cursor/skills/`. Review loop: `/loop-review-fix-s`. Repo pins: `harness/LOCAL.md`. Not Cursor `/review` or `/goal`.
+sidestack kit: `/oneshot-s` and `setup-s` … `pr-s` in `.cursor/skills/` (source `skills/`). Review loop: `/loop-review-fix-s`. Repo pins: `harness/LOCAL.md`. Index: `docs/HARNESS.md`. Not Cursor `/review` or `/goal`.
 
 **Separate jobs:** plan does not implement; build does not review; review does not author; fix only surviving review rows.
 
 **Scope:** smallest change that meets Done when — no drive-by refactors.
 
-**Spend:** minimum that meets Done when—not cheap globally; match review depth to stakes (`oneshot-s/principles.md`).
+**Spend:** minimum that meets Done when—not cheap globally; match review depth to stakes (`skills/oneshot-s/principles.md`).
 
 **Toolchain:** build/lint/tests only on **`/pr-s`** unless `harness/LOCAL.md` says otherwise.
 

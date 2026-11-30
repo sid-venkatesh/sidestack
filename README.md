@@ -4,7 +4,21 @@
 
 Give the agent a **Goal** and **Done when**; it plans, builds, review-fixes in a loop, updates docs, and opens a PR. It does **not** push or merge `main` unless you say so this turn.
 
-**Kit version:** [1.8.3](harness/HARNESS.md) · **Changelog:** [harness/JOURNAL.md](harness/JOURNAL.md)
+**Kit version:** [1.9.0](docs/HARNESS.md) · **Changelog:** [docs/JOURNAL.md](docs/JOURNAL.md)
+
+---
+
+## Repo layout (like [pstack](https://github.com/cursor/plugins/tree/main/pstack))
+
+```text
+skills/           ← source of truth (nine *-s skills + build procedures)
+rules/            ← sidestack.mdc → copy to .cursor/rules/
+docs/             ← HARNESS, JOURNAL, LOCAL.example
+scripts/          ← sync-cursor.mjs (kit dev)
+.cursor/skills/   ← generated in this repo via npm run sync:cursor (Cursor runtime)
+```
+
+In **your app repo**, copy `skills/` → `.cursor/skills/`, `rules/sidestack.mdc` → `.cursor/rules/`, and `docs/LOCAL.example.md` → **`harness/LOCAL.md`** (per-project pins stay under `harness/`).
 
 ---
 
@@ -15,7 +29,7 @@ Give the agent a **Goal** and **Done when**; it plans, builds, review-fixes in a
 | Agents that “just code” | **Phases with borders** — plan does not implement; build does not review; review does not author. |
 | Review that nods along | **Evidence-only review** — findings need commands, diffs, or named proof; max 3 review⇄fix passes. |
 | Twenty slash commands | **Nine skills** (`*-s`) — enough rigor without plugin sprawl; names avoid Cursor’s `/review` and `/goal`. |
-| Full [pstack](https://github.com/cursor/plugins/tree/main/pstack) bills | **Budget-aware setup** — `review count` 1 by default; opt-in second reviewer on pass 1 when stakes need it. |
+| Full pstack bills | **Budget-aware setup** — `review count` 1 by default; opt-in second reviewer on pass 1 when stakes need it. |
 | Cheapest tokens always | **Minimum spend that meets Done when** — not cheap globally; scale review depth to the work. |
 
 Inspired by pstack’s discipline, rewritten for Cursor plans, nine skills, and a single **`/oneshot-s`** router. Procedure detail inside the skills is MIT-adapted from pstack — see [Attribution](#attribution).
@@ -26,14 +40,14 @@ Inspired by pstack’s discipline, rewritten for Cursor plans, nine skills, and 
 
 ## Try it (≈2 minutes)
 
-1. **Clone or copy** this repo (or copy only the kit folders below into your project).
-2. In **your** repo root, ensure you have:
-   - `.cursor/skills/` (all `*-s` folders)
-   - `.cursor/rules/sidestack.mdc`
-   - `harness/HARNESS.md`, `harness/JOURNAL.md`
-3. Copy [`harness/LOCAL.example.md`](harness/LOCAL.example.md) → `harness/LOCAL.md` and fill in app paths, ship toolchain, and don’t-dos.
-4. In Cursor chat, run **`/setup-s`** once (plan, build, review slots + **`review count`**).
-5. Start a task with **`/oneshot-s`** and attach the skill from the `/` menu:
+1. **Clone** this repo (or copy the folders below into your project).
+2. **Install into Cursor:**
+   - Copy **`skills/`** → `.cursor/skills/`
+   - Copy **`rules/sidestack.mdc`** → `.cursor/rules/`
+   - Or in this repo: `npm run sync:cursor`
+3. Copy [`docs/LOCAL.example.md`](docs/LOCAL.example.md) → **`harness/LOCAL.md`** in your app and fill paths, toolchain, don’t-dos.
+4. Run **`/setup-s`** once (plan, build, review slots + **`review count`**).
+5. Start a task with **`/oneshot-s`** from the `/` menu:
 
 ```
 /oneshot-s
@@ -43,7 +57,7 @@ Done when: Unit test fails without retry and passes with; README mentions backof
 
 Read-only questions use the same skill — it stops after **`/plan-s`** with an answer (no PR).
 
-**Orchestrator index:** [`harness/HARNESS.md`](harness/HARNESS.md)
+**Orchestrator index:** [`docs/HARNESS.md`](docs/HARNESS.md)
 
 ---
 
@@ -59,7 +73,7 @@ flowchart LR
   F --> G["/pr-s"]
 ```
 
-You can run any phase alone (`/plan-s`, `/loop-review-fix-s`, …). Oneshot reads each `SKILL.md` and does not skip phases after a **Sure** fit.
+You can run any phase alone. Oneshot reads each `SKILL.md` under `.cursor/skills/` and does not skip phases after a **Sure** fit.
 
 ---
 
@@ -77,6 +91,21 @@ You can run any phase alone (`/plan-s`, `/loop-review-fix-s`, …). Oneshot read
 | `/docs-update-s` | Docs after review passes |
 | `/pr-s` | Toolchain proof, branch, open PR |
 
+Canonical files live in [`skills/`](skills/oneshot-s/SKILL.md).
+
+---
+
+## Kit development
+
+Edit **`skills/`** or **`rules/`**, then:
+
+```bash
+npm run sync:cursor   # refresh .cursor/ for Cursor
+npm run check:cursor  # CI: fail if .cursor/ is stale
+```
+
+**`pr-s`** on this repo stages `skills/`, `rules/`, `docs/`, `scripts/`, and the synced `.cursor/` tree.
+
 ---
 
 ## Principles
@@ -86,34 +115,32 @@ You can run any phase alone (`/plan-s`, `/loop-review-fix-s`, …). Oneshot read
 - **Minimum spend** — rigor matches **Done when**; build/lint/tests mainly on **`/pr-s`** per `harness/LOCAL.md`.
 - **Smallest change** that meets Done when.
 
-Deeper rules: [`.cursor/skills/oneshot-s/principles.md`](.cursor/skills/oneshot-s/principles.md)
+Deeper rules: [`skills/oneshot-s/principles.md`](skills/oneshot-s/principles.md)
 
 ---
 
 ## What’s new
 
-Recent kit releases (detail in [`harness/JOURNAL.md`](harness/JOURNAL.md)):
+Recent releases ([`docs/JOURNAL.md`](docs/JOURNAL.md)):
 
-- **1.8.3** — README as public showcase (why sidestack, try flow, diagram, changelog links).
-- **1.8.2** — Review rigor from plan; oneshot gate before loop; clearer dual-reviewer and premise-stop behavior.
-- **1.8** — Pstack-grade interiors: task shapes, build procedure files, optional `review count: 2`, principles index.
-- **1.7** — `loop-review-fix-s`, subscription-aware `/setup-s`.
+- **1.9.0** — pstack-style layout: `skills/`, `rules/`, `docs/` + `sync-cursor`.
+- **1.8.3** — README showcase; **1.8** — pstack interiors, `review count`; **1.7** — `loop-review-fix-s`.
 
-This repo is **actively maintained**; watch or star if you want kit updates. Open issues or PRs for gaps you hit while dogfooding.
+**Star or watch** for kit updates. Issues and PRs welcome from dogfooding.
 
 ---
 
 ## Ship rule
 
-**`/pr-s`** runs your toolchain (from `LOCAL.md`), then **branch + open PR**. Agents do **not** push or merge `main` unless you ask that turn.
+**`/pr-s`** runs your toolchain (from `harness/LOCAL.md`), then **branch + open PR**. Agents do **not** push or merge `main` unless you ask that turn.
 
 ---
 
 ## Attribution
 
-Procedure detail inside the skills (plan shapes, build steps, evidence review, principles) is **adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack)** by Lauren Tan (MIT). sidestack rewrites that material for nine skills, Cursor plan budgets, and `review count` — it does not ship the pstack plugin.
+Procedure detail inside the skills is **adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack)** by Lauren Tan (MIT). sidestack rewrites that material for nine skills, Cursor plan budgets, and `review count` — it does not ship the pstack plugin.
 
-Early versions grew from a personal-site agent kit, then generalized for any repo (history in JOURNAL).
+Early versions grew from a personal-site agent kit (history in JOURNAL).
 
 ## License
 

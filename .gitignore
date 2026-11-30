@@ -1,4 +1,5 @@
 /pstack/
+pstack/
 .env
 .env.*
 !.env.example

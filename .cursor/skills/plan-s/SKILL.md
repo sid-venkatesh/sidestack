@@ -57,8 +57,8 @@ If two designs can be settled by running something, name the **run** in the plan
 
 When fit is **Sure** and task shape is **bug**, **feature**, **refactor**, or **perf**:
 
-- If **proof** is a command, repro, screenshot, or other runtime check—or product code changes beyond docs/harness/skills—set **Review rigor:** `review count: 2` and **fresh subagent** for pass 1.
-- If the change is **docs/harness/skills only**, set **Review rigor:** follow setup (usually `review count: 1`).
+- If **proof** is a command, repro, screenshot, or other runtime check—or product code changes beyond docs/skills/kit prose—set **Review rigor:** `review count: 2` and **fresh subagent** for pass 1.
+- If the change is **docs/skills/kit only**, set **Review rigor:** follow setup (usually `review count: 1`).
 
 **look** / **Not sure:** omit **Review rigor**.
 

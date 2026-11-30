@@ -25,7 +25,7 @@ Per `harness/LOCAL.md` **Docs update**:
 | Agent / harness conventions | `harness/LOCAL.md` or project AGENTS doc |
 | Session note | Repo journal if you keep one |
 
-Do not edit `.cursor/skills/*-s` or shared `harness/HARNESS.md` unless the human asked.
+Do not edit `skills/*-s` or shared `docs/HARNESS.md` unless the human asked. Kit passes may update `docs/JOURNAL.md`.
 
 ## 2. Report
 

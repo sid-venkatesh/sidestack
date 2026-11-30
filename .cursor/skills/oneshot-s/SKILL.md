@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 # oneshot-s
 
-Kit **1.8.2**. Index: `harness/HARNESS.md`. Pins: `harness/LOCAL.md`.
+Kit **1.9.0**. Index: `docs/HARNESS.md`. Pins: `harness/LOCAL.md` (per project).
 
 This is the main entry. `/setup-s`, `/plan-s`, `/build-s`, `/loop-review-fix-s`, `/review-s`, `/fix-s`, `/docs-update-s`, and `/pr-s` also work alone.
 
@@ -17,7 +17,7 @@ Read [principles.md](./principles.md) when a phase needs a named rule.
 
 ## Call a child
 
-A phase runs only after you Read `.cursor/skills/<phase>/SKILL.md` and follow that file. Do not run it from memory. Do not skip a phase. The next phase starts only when this phase's exit is true.
+A phase runs only after you Read the phase skill and follow it. **Cursor:** `.cursor/skills/<phase>/SKILL.md`. **Canonical source:** `skills/<phase>/SKILL.md` (edit there; run `npm run sync:cursor` in this repo). Do not run from memory. Do not skip a phase. The next phase starts only when this phase's exit is true.
 
 You create the todo list. After the fit is **Sure**, write one todo per phase for this PR, then add build checklist items from plan-s **task shape** (from `build-s/<shape>.md` headings). Mark todos yourself. Freeze goal, done-when, proof, task shape, and **Review rigor** from plan-s.
 
