@@ -6,6 +6,10 @@
 
 ---
 
+## 1.8.3 — 2026-12-01
+
+- **README:** public showcase — why table, quick try, flow diagram, what’s new, maintainership CTA.
+
 ## 1.8.2 — 2026-12-01
 
 - **Review rigor:** plan-s emits depth for substantive shapes; oneshot asks once before loop if setup is leaner; loop does not downgrade mixed code+docs diffs.

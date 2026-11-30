@@ -1,6 +1,6 @@
 # Harness (canonical index)
 
-**Version:** 1.8.2 · **Changelog:** [JOURNAL.md](./JOURNAL.md)
+**Version:** 1.8.3 · **Changelog:** [JOURNAL.md](./JOURNAL.md)
 
 **sidestack** is the public home of the Sid agent kit. Copy `.cursor/` and `harness/` into your project; add **`harness/LOCAL.md`** (from [LOCAL.example.md](./LOCAL.example.md)) for repo-specific pins.
 
