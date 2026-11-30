@@ -9,11 +9,11 @@ disable-model-invocation: true
 
 **Job:** think. **Not:** implement, review, or ship. No product code. No full toolchain.
 
-Same chat then **build** when oneshot-s is in ship mode (no phase `.md` drops).
+Same chat then **`/build-s`** when oneshot-s is in ship mode.
 
 ## 0. Fresh intent
 
-One-sentence goal — contract for review-s / fix-s / sync-s / push-s.
+One-sentence goal — contract for build-s / review-s / fix-s / docs-update-s / pr-s.
 
 For read-only requests, answer the question; done-when may be “question answered with evidence.”
 
@@ -29,13 +29,13 @@ Scope, **done when**, touch points, out of scope, risks, build constraints (§4)
 
 Constraints, not line-by-line spec. **small** vs **wide**.
 
-## 4. Carry into build (same chat, ship mode only)
+## 4. Carry into build-s (same chat, ship mode only)
 
 From `harness/LOCAL.md` **Build constraints**, including:
 
 - Only done-when. No drive-by refactors.
-- **No push `main`**; ship branch + PR via `/push-s`.
+- **No push `main`**; ship branch + PR via **`/pr-s`**.
 - UI/runtime guards on changed paths when LOCAL requires them.
-- No full toolchain until `/push-s`. ReadLints OK.
+- No full toolchain until **`/pr-s`**. ReadLints OK.
 
-Done-when met → list changes, gaps, then `/review-s` (no self-review). Read-only → deliver answer and stop.
+Read-only → deliver answer and stop. Ship mode → hand off to **`/build-s`** (no self-implement in plan-s).

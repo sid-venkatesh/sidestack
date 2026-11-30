@@ -18,13 +18,13 @@ Minimum reads before changing code:
 2. Files in the area being changed
 3. Env / routing docs if behavior or deploy may change
 
-## Build constraints (after `/plan-s`)
+## Build constraints (`/build-s`)
 
 - Implement **only** Done when — no drive-by refactors or extra features.
-- **Agents never push or merge `main`** unless the human asks **this turn** — ship via **branch + PR** (`/push-s`).
-- **No** full toolchain (`build`, `lint`, tests) until **`/push-s`** unless LOCAL pins say otherwise. Editor lints OK during build/fix.
+- **Agents never push or merge `main`** unless the human asks **this turn** — ship via **`/pr-s`** (branch + open PR).
+- **No** full toolchain (`build`, `lint`, tests) until **`/pr-s`** unless LOCAL pins say otherwise. Editor lints OK during build-s/fix-s.
 - UI changes: stale-response guards, unmount, no duplicate in-flight fetches on touched paths.
-- When Done when is met: list files changed, gaps, then stop — orchestrator runs **`/review-s`** (no self-review).
+- When Done when is met: list files changed, gaps, then **`/review-s`** (no self-review).
 
 ## Review don't-dos
 
@@ -34,7 +34,7 @@ Extend only what this repo needs, e.g.:
 - No paid/third-party generators unless asked this turn
 - No fetching localhost (if owner verifies UI manually)
 
-## Sync docs (`/sync-s`)
+## Docs update (`/docs-update-s`)
 
 | If this changed | Update |
 |-----------------|--------|
@@ -42,7 +42,7 @@ Extend only what this repo needs, e.g.:
 | Agent / harness conventions | This `LOCAL.md` or `docs/AGENTS.md` |
 | Shipped feature with gaps worth tracking | Repo session journal (if you keep one) |
 
-## Ship toolchain (`/push-s`)
+## Ship toolchain (`/pr-s`)
 
 From repo root, run what this project uses, e.g.:
 
@@ -50,9 +50,9 @@ From repo root, run what this project uses, e.g.:
 npm run build && npm run lint
 ```
 
-Or `cargo test`, `go test ./...`, etc. Fail → back to build/fix, then `/push-s` again.
+Or `cargo test`, `go test ./...`, etc. Fail → back to build-s/fix-s, then `/pr-s` again.
 
-## Deploy (`/push-s`)
+## Deploy (`/pr-s`)
 
 **Agents:** feature branch + commit + `gh pr create` (or update PR). **Never** `git push origin main` or merge unless the human explicitly asks **this turn**.
 

@@ -45,4 +45,4 @@ Trivial typos/dead imports: inline only. Else → fix-s.
 Return table only. Do not fix-s in this turn.
 
 - high/medium **yes** → `/fix-s`, then `/review-s` (max 3 per `/oneshot-s`).
-- **No findings** → `/sync-s`, then `/push-s`.
+- **No findings** → `/docs-update-s`, then `/pr-s`.
