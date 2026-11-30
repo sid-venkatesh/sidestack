@@ -1,0 +1,34 @@
+---
+name: sync-s
+description: >-
+  sidestack /sync-s — docs after review-s passes. Part of /oneshot-s.
+disable-model-invocation: true
+---
+
+# sync-s
+
+**Job:** docs + goal truth. **Not:** ship gate.
+
+After **No findings**. No build/lint.
+
+## 0. Goal check
+
+Goal fully true? Else back to fix-s/build.
+
+## 1. Docs (if behavior changed)
+
+Per `harness/LOCAL.md` **Sync docs**:
+
+| Change | Update |
+|--------|--------|
+| Routes, APIs, env, runtime | Project docs LOCAL lists |
+| Agent / harness conventions | `harness/LOCAL.md` or project AGENTS doc |
+| Session note | Repo journal if you keep one |
+
+Do not edit `.cursor/skills/*-s` or shared `harness/HARNESS.md` unless the human asked.
+
+## 2. Report
+
+Goal pass/fail; docs touched or **none**.
+
+**Next:** `/push-s`.

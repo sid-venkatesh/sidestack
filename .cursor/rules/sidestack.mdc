@@ -1,0 +1,14 @@
+---
+description: sidestack agent defaults
+alwaysApply: true
+---
+
+sidestack kit: `/oneshot-s` and `plan-s` … `push-s` in `.cursor/skills/`. Repo pins: `harness/LOCAL.md`. Not Cursor `/review` or `/goal`.
+
+**Separate jobs:** plan does not implement; review does not author; fix only surviving review rows.
+
+**Scope:** smallest change that meets Done when — no drive-by refactors.
+
+**Toolchain:** build/lint/tests only on **`/push-s`** unless `harness/LOCAL.md` says otherwise.
+
+**Ship (hard rule):** Agents **never** push `main`, **never** merge PRs, unless the human explicitly asks **this turn**. `/push-s` = feature branch + **PR only**.
