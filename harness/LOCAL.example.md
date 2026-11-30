@@ -2,6 +2,8 @@
 
 Repo-specific pins. Shared skills read this file; they do **not** hard-code framework or host.
 
+**Cursor setup (once per machine):** run **`/setup-s`**; plan, build, and review slots are saved in `~/.cursor/rules/sidestack-setup.mdc`, not in this repo.
+
 ## Identity
 
 | Field | Your project |

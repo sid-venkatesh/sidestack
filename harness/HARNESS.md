@@ -1,8 +1,10 @@
 # Harness (canonical index)
 
-**Version:** 1.2 · **Changelog:** [JOURNAL.md](./JOURNAL.md)
+**Version:** 1.7 · **Changelog:** [JOURNAL.md](./JOURNAL.md)
 
 **sidestack** is the public home of the Sid agent kit. Copy `.cursor/` and `harness/` into your project; add **`harness/LOCAL.md`** (from [LOCAL.example.md](./LOCAL.example.md)) for repo-specific pins.
+
+Maintained on **Cursor**. Other hosts fork the kit and replace `/setup-s` (or pins in `LOCAL.md`) for that tool.
 
 ## Start
 
@@ -12,6 +14,8 @@ Goal: …
 Done when: …
 ```
 
+`/oneshot-s` is the main entry. The other skills work alone. Oneshot reads each phase skill and follows it. It will not build when the plan is **Not sure** the goal can be finished.
+
 Read-only questions: `/oneshot-s` stops after `/plan-s` with the answer — no ship pipeline.
 
 ## Skills (`.cursor/skills/`)
@@ -19,10 +23,12 @@ Read-only questions: `/oneshot-s` stops after `/plan-s` with the answer — no s
 | Role | Invoke |
 |------|--------|
 | Router | `/oneshot-s` |
+| Setup | `/setup-s` |
 | Plan | `/plan-s` |
 | Build | `/build-s` |
-| Review | `/review-s` |
-| Fix | `/fix-s` |
+| Review⇄fix loop | `/loop-review-fix-s` |
+| Review (alone) | `/review-s` |
+| Fix (alone) | `/fix-s` |
 | Docs update | `/docs-update-s` |
 | PR | `/pr-s` |
 

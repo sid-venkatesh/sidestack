@@ -1,13 +1,16 @@
 ---
 name: build-s
 description: >-
-  sidestack /build-s — implement done-when after /plan-s. Part of /oneshot-s only.
+  sidestack /build-s — implement the current PR's done-when after /plan-s.
+  Callable alone; /oneshot-s is the main entry.
 disable-model-invocation: true
 ---
 
 # build-s
 
 **Job:** implement. **Not:** plan, review, or ship.
+
+Run on the **`build`** slot from `~/.cursor/rules/sidestack-setup.mdc`: **inherit** in this chat, else one subagent with that slug and this skill.
 
 Same chat after `/plan-s` when oneshot-s is in ship mode.
 
