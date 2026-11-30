@@ -19,10 +19,10 @@ High → medium → low (one-liners). Disagree → **Skipped** + reason.
 
 - Smallest diff per finding.
 - Re-check runtime on changed UI paths when LOCAL requires it.
-- No full toolchain until `/push-s`. ReadLints OK.
+- No full toolchain until `/pr-s`. ReadLints OK.
 
 ## 3. Report
 
 **Fixed** / **Skipped** / **Still open**.
 
-**Next:** `/review-s`. No sync-s/push-s until **No findings**. After 3 review⇄fix loops, stop and report.
+**Next:** `/review-s`. No docs-update-s/pr-s until **No findings**. After 3 review⇄fix loops, stop and report.

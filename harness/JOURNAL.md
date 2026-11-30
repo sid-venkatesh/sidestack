@@ -6,6 +6,16 @@
 
 ---
 
+## 1.2 — 2026-12-01
+
+- **`/build-s`** — explicit implement phase (was implicit “build” after plan-s).
+- **Rename:** `/push-s` → **`/pr-s`** (prove, branch, open PR; not “push main”).
+- **`/oneshot-s`** — described as router in index and rule.
+
+## 1.1 — 2026-12-01
+
+- **Rename:** `/sync-s` → **`/docs-update-s`** (docs + goal truth before push). Former name was easy to misread as git or state sync.
+
 ## 1.0 — 2026-12-01
 
 - **Public sidestack:** Host-neutral kit forked from personal-site kit **3.3** (`siddharth_venkatesh`).

@@ -2,7 +2,7 @@
 
 Minimal Cursor agent harness: separate jobs, skeptical review, ship only when it is real.
 
-One entry point — **`/oneshot-s`** with **Goal** and **Done when** — schedules plan → build → review ⇄ fix → sync → push. Six skills (`*-s`) avoid colliding with Cursor’s built-in `/review` and `/goal`.
+One entry point — **`/oneshot-s`** (router) with **Goal** and **Done when** — schedules plan → build → review ⇄ fix → docs update → **open PR**. Seven skills (`*-s`) avoid colliding with Cursor’s built-in `/review` and `/goal`.
 
 Forked from the Sid personal-site kit 3.3 and generalized for any repo. Index: [`harness/HARNESS.md`](harness/HARNESS.md).
 
@@ -27,13 +27,25 @@ Questions and read-only tasks: same skill — it stops after **`/plan-s`** with 
 
 ## Ship rule
 
-**`/push-s`** runs your toolchain, then **branch + PR only**. Agents do **not** push or merge `main` unless you ask that turn.
+**`/pr-s`** runs your toolchain, then **branch + open PR**. Agents do **not** push or merge `main` unless you ask that turn.
+
+## Skills
+
+| Skill | Role |
+|-------|------|
+| `/oneshot-s` | Router |
+| `/plan-s` | Scope and done-when |
+| `/build-s` | Implement |
+| `/review-s` | Adversarial review |
+| `/fix-s` | Patch findings |
+| `/docs-update-s` | Docs after review passes |
+| `/pr-s` | Prove, branch, open PR |
 
 ## Principles
 
-- **Separate jobs, fresh intent** — plan does not implement; review does not author.
+- **Separate jobs, fresh intent** — plan does not implement; build does not review; review does not author.
 - **Adversarial review** — disprove Done when from the diff; max 3 review⇄fix rounds.
-- **Toolchain on push** — keep review/fix loops cheap.
+- **Toolchain on PR** — keep review/fix loops cheap.
 - **Smallest change** that meets Done when.
 
 ## Roadmap (public)

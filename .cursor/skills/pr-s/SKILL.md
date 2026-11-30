@@ -1,23 +1,23 @@
 ---
-name: push-s
+name: pr-s
 description: >-
-  sidestack /push-s — toolchain, branch, PR. Never main. Part of /oneshot-s.
+  sidestack /pr-s — prove, branch, open PR. Never main. Part of /oneshot-s.
 disable-model-invocation: true
 ---
 
-# push-s
+# pr-s
 
-**Job:** prove tree, **branch + PR**, never `main`. After `/sync-s`.
+**Job:** prove tree, **branch + PR**, never `main`. After `/docs-update-s`.
 
 ## 0. Prerequisites
 
-Review-s **No findings**, sync-s done, goal true.
+Review-s **No findings**, docs-update-s done, goal true.
 
 ## 1. Toolchain
 
 Run commands from `harness/LOCAL.md` **Ship toolchain** (e.g. `npm run build` && `npm run lint`).
 
-Fail → fix-s/build, sync-s if needed, push-s again.
+Fail → fix-s/build-s, docs-update-s if needed, pr-s again.
 
 ## 2. Git safety
 
@@ -27,7 +27,7 @@ No secrets in commit. **Never** `git push origin main`. **Never** merge unless h
 
 `git status`; stage files for **this pass**. Kit passes include `.cursor/skills/*-s`, `.cursor/rules/sidestack.mdc`, `harness/`. Do not commit `.env` or secrets.
 
-## 4. Ship
+## 4. Open PR
 
 On a **feature branch** (not default protected branch): commit (1–2 sentences), `git push -u origin HEAD`, `gh pr create` or update existing PR.
 
