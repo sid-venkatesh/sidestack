@@ -2,6 +2,8 @@
 
 Repo-specific pins. Shared skills read this file; they do **not** hard-code framework or host.
 
+**Cursor setup (once per machine):** run **`/setup-s`**; plan, build, review slots, and **`review count`** are saved in `~/.cursor/rules/sidestack-setup.mdc`, not in this repo. Kit source lives in `skills/` on the sidestack repo; your app gets `.cursor/skills/` from copy or sync.
+
 ## Identity
 
 | Field | Your project |
@@ -24,7 +26,7 @@ Minimum reads before changing code:
 - **Agents never push or merge `main`** unless the human asks **this turn** — ship via **`/pr-s`** (branch + open PR).
 - **No** full toolchain (`build`, `lint`, tests) until **`/pr-s`** unless LOCAL pins say otherwise. Editor lints OK during build-s/fix-s.
 - UI changes: stale-response guards, unmount, no duplicate in-flight fetches on touched paths.
-- When Done when is met: list files changed, gaps, then **`/review-s`** (no self-review).
+- When Done when is met: list files changed, gaps, then **`/loop-review-fix-s`** (or **`/review-s`** alone; no self-review).
 
 ## Review don't-dos
 

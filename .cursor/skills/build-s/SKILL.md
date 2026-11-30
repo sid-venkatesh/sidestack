@@ -1,7 +1,8 @@
 ---
 name: build-s
 description: >-
-  sidestack /build-s — implement done-when after /plan-s. Part of /oneshot-s only.
+  sidestack /build-s — implement the current PR's done-when after /plan-s.
+  Callable alone; /oneshot-s is the main entry.
 disable-model-invocation: true
 ---
 
@@ -9,20 +10,31 @@ disable-model-invocation: true
 
 **Job:** implement. **Not:** plan, review, or ship.
 
-Same chat after `/plan-s` when oneshot-s is in ship mode.
+Run on the **`build`** slot from `~/.cursor/rules/sidestack-setup.mdc`: **inherit** in this chat, else one subagent with that slug and this skill.
 
 ## 0. Contract
 
-plan-s **done when** + §4 build constraints.
+plan-s **done when**, **task shape**, **proof**, and §2 rules below.
 
-## 1. Rules
+## 1. Procedure
+
+Read the shape file next to this skill and follow it:
+
+| shape | file |
+|-------|------|
+| bug | `bug.md` |
+| feature | `feature.md` |
+| refactor | `refactor.md` |
+| perf | `bug.md` (measured done-when) |
+
+## 2. Rules
 
 From `harness/LOCAL.md` **Build constraints**:
 
 - Only done-when. No drive-by refactors.
 - UI/runtime guards on changed paths when LOCAL requires them.
-- **No** full toolchain (build, lint, tests) until **`/pr-s`**. ReadLints OK.
+- **No** full toolchain until **`/pr-s`**. ReadLints OK.
 
-## 2. Done
+## 3. Done
 
-Done-when met → list files changed, gaps, then **`/review-s`** (no self-review).
+Done-when met → list files changed, gaps, then **`/loop-review-fix-s`** or **`/review-s`** (no self-review).

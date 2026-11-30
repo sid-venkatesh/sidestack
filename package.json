@@ -1,0 +1,9 @@
+{
+  "name": "sidestack",
+  "private": true,
+  "description": "Cursor agent harness kit",
+  "scripts": {
+    "sync:cursor": "node scripts/sync-cursor.mjs",
+    "check:cursor": "node scripts/sync-cursor.mjs --check"
+  }
+}

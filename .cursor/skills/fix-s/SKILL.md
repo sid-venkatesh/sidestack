@@ -1,7 +1,8 @@
 ---
 name: fix-s
 description: >-
-  sidestack /fix-s — patch surviving review-s findings. Part of /oneshot-s.
+  sidestack /fix-s — patch surviving review-s findings. Alone or inside
+  /loop-review-fix-s.
 disable-model-invocation: true
 ---
 
@@ -11,6 +12,8 @@ disable-model-invocation: true
 
 Surviving review-s rows only. No scope creep.
 
+Run on the **`build`** slot from `~/.cursor/rules/sidestack-setup.mdc`: **inherit** in this chat, else one subagent with that slug and this skill.
+
 ## 1. Order
 
 High → medium → low (one-liners). Disagree → **Skipped** + reason.
@@ -18,11 +21,13 @@ High → medium → low (one-liners). Disagree → **Skipped** + reason.
 ## 2. Rules
 
 - Smallest diff per finding.
-- Re-check runtime on changed UI paths when LOCAL requires it.
+- Fix the first wrong decision, not the line where it showed up. A guard is a fix only when that state is legitimate. If it should never happen, fix whatever produced it.
+- Same fault in more than one place → fix the pattern.
+- Re-run the proof the plan named when there is one.
 - No full toolchain until `/pr-s`. ReadLints OK.
 
 ## 3. Report
 
 **Fixed** / **Skipped** / **Still open**.
 
-**Next:** `/review-s`. No docs-update-s/pr-s until **No findings**. After 3 review⇄fix loops, stop and report.
+**Next:** `/review-s`, or let **`/loop-review-fix-s`** run the next pass. No docs-update-s/pr-s until the loop is **clean**. After 3 review passes with findings, stop and report.

@@ -1,7 +1,8 @@
 ---
 name: review-s
 description: >-
-  sidestack /review-s — adversarial diff review. Not Cursor /review.
+  sidestack /review-s — adversarial diff review. Not Cursor /review. Alone or
+  inside /loop-review-fix-s.
 disable-model-invocation: true
 ---
 
@@ -11,7 +12,10 @@ disable-model-invocation: true
 
 No new features. No multi-file refactors (fix-s). **No build, no lint.**
 
-Prefer **fresh subagent** with this skill + diff only.
+Read `~/.cursor/rules/sidestack-setup.mdc` for **`review place`**.
+
+- **same chat** or file missing — review here.
+- **fresh subagent** — one subagent with this skill and the review brief only. If **`review`** is a slug, set subagent `model` to that slug. If **`review`** is **inherit**, omit `model`. One reviewer. No panel.
 
 ## 0. Anchor
 
@@ -23,14 +27,19 @@ Prefer **fresh subagent** with this skill + diff only.
 
 `git status`, `git diff`, relevant untracked files for this pass.
 
-## 2. Rubric
+## 2. What survives
 
-1. **Goal coverage** — done-when: met / missing / faked.
-2. **Don't-dos** — `harness/LOCAL.md` **Review don't-dos** + **no push `main`**, **no merge** unless human asked this turn.
-3. **Shape** — smaller diff still enough?
-4. **Runtime** — races, unmount, double fetch, secrets (when UI touched).
+A row survives only when you can show it. A surviving row is a command and output, a missing proof, or a diff line. "It compiles," a green lint, or the author's summary does not count.
 
-**Adversarial pass:** strongest "done" claim → argue opposite 2–5 lines.
+Check, in order:
+
+1. **Done-when** — met, missing, or faked. A named command or screenshot that is not in the diff or the output is **missing**.
+2. **Real behavior** — run the proof the plan named, or read the diff against that behavior. Wrong result, stub, or an edge this change creates and does not handle → row.
+3. **Hidden bug** — a guard, retry, swallow, clamp, or discarded error that hides a state the program should not produce. The row is the producer, not the guard.
+4. **Don't-dos** — `harness/LOCAL.md`, no push to `main`, no merge, unless the human asked this turn.
+5. **Shape** — a smaller diff would still meet done-when.
+
+Style, names, and structure with no wrong behavior do not survive. **Adversarial pass:** take the strongest "done" claim and argue the opposite in a few lines. If you cannot show it, drop it.
 
 ## 3. Output
 
@@ -40,9 +49,10 @@ Only **yes** rows. None → **No findings.**
 
 Trivial typos/dead imports: inline only. Else → fix-s.
 
-## 4. Next (orchestrator)
+## 4. Next
 
 Return table only. Do not fix-s in this turn.
 
-- high/medium **yes** → `/fix-s`, then `/review-s` (max 3 per `/oneshot-s`).
-- **No findings** → `/docs-update-s`, then `/pr-s`.
+- Called from **`/loop-review-fix-s`** → the loop decides fix-s or exit.
+- Called alone → high/medium **yes** means hand off to `/fix-s` or run `/loop-review-fix-s` for the full loop.
+- **No findings** → if alone, stop; if `/oneshot-s`, orchestrator runs `/docs-update-s` then `/pr-s`.

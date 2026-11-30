@@ -25,11 +25,13 @@ No secrets in commit. **Never** `git push origin main`. **Never** merge unless h
 
 ## 3. Stage this pass
 
-`git status`; stage files for **this pass**. Kit passes include `.cursor/skills/*-s`, `.cursor/rules/sidestack.mdc`, `harness/`. Do not commit `.env` or secrets.
+`git status`; stage files for **this pass**. **Kit repo passes:** `skills/`, `rules/`, `docs/`, `scripts/`, then run **`npm run sync:cursor`** and stage `.cursor/` if this repo ships the generated tree. **App repo passes:** `.cursor/skills/`, `.cursor/rules/`, project docs. Do not commit `.env` or secrets.
 
 ## 4. Open PR
 
-On a **feature branch** (not default protected branch): commit (1–2 sentences), `git push -u origin HEAD`, `gh pr create` or update existing PR.
+On a **feature branch** (not default protected branch): commit (1–2 sentences), `git push -u origin HEAD`, `gh pr create` or update the existing PR.
+
+The PR body includes this PR's proof from plan-s: the command and its output, a link to a screenshot on the branch, or the line "diff is the proof." Do not open the PR without that proof.
 
 ## 5. Report
 
