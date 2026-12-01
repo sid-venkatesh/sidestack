@@ -8,7 +8,7 @@
 
 ## 1.9.1 — 2026-12-01
 
-- README: Discussions link for dogfood stories; explicit nine-skill list; note retired `sync-s` / `push-s` names.
+- README: Discussions link for dogfood stories; explicit nine-skill list; note retired `sync-s` / `push-s` names; `oneshot-s` kit version aligned to 1.9.1.
 
 ## 1.9.0 — 2026-12-01
 
