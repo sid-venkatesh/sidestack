@@ -1,6 +1,6 @@
 # Harness (canonical index)
 
-**Version:** 1.9.0 · **Changelog:** [JOURNAL.md](./JOURNAL.md)
+**Version:** 1.9.1 · **Changelog:** [JOURNAL.md](./JOURNAL.md)
 
 **sidestack** is the public agent kit (pstack-style layout). **Source of truth:** `skills/`, `rules/`, `docs/`. **Cursor runtime:** `.cursor/skills/`, `.cursor/rules/` (generated via `npm run sync:cursor` in this repo, or copy manually in yours).
 

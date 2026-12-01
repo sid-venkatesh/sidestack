@@ -4,7 +4,7 @@
 
 Give the agent a **Goal** and **Done when**; it plans, builds, review-fixes in a loop, updates docs, and opens a PR. It does **not** push or merge `main` unless you say so this turn.
 
-**Kit version:** [1.9.0](docs/HARNESS.md) · **Changelog:** [docs/JOURNAL.md](docs/JOURNAL.md)
+**Kit version:** [1.9.1](docs/HARNESS.md) · **Changelog:** [docs/JOURNAL.md](docs/JOURNAL.md) · **Community:** [Discussions](https://github.com/sid-venkatesh/sidestack/discussions)
 
 ---
 
@@ -77,7 +77,7 @@ You can run any phase alone. Oneshot reads each `SKILL.md` under `.cursor/skills
 
 ---
 
-## Skills
+## Skills (nine)
 
 | Skill | Role |
 |-------|------|
@@ -91,7 +91,7 @@ You can run any phase alone. Oneshot reads each `SKILL.md` under `.cursor/skills
 | `/docs-update-s` | Docs after review passes |
 | `/pr-s` | Toolchain proof, branch, open PR |
 
-Canonical files live in [`skills/`](skills/oneshot-s/SKILL.md).
+Canonical files live in [`skills/`](skills/oneshot-s/SKILL.md). Legacy names **`/sync-s`** and **`/push-s`** were renamed to **`/docs-update-s`** and **`/pr-s`** (see [`docs/JOURNAL.md`](docs/JOURNAL.md)).
 
 ---
 
@@ -123,10 +123,13 @@ Deeper rules: [`skills/oneshot-s/principles.md`](skills/oneshot-s/principles.md)
 
 Recent releases ([`docs/JOURNAL.md`](docs/JOURNAL.md)):
 
+- **1.9.1** — Discussions link; nine skills called out; retired `sync-s` / `push-s` noted in README.
 - **1.9.0** — pstack-style layout: `skills/`, `rules/`, `docs/` + `sync-cursor`.
 - **1.8.3** — README showcase; **1.8** — pstack interiors, `review count`; **1.7** — `loop-review-fix-s`.
 
-**Star or watch** for kit updates. Issues and PRs welcome from dogfooding.
+**Tried it?** [Share what happened in Discussions](https://github.com/sid-venkatesh/sidestack/discussions) (half a paragraph is fine). Stars and watch are optional; real stories shape the kit.
+
+Issues and PRs welcome for kit bugs and doc fixes.
 
 ---
 
