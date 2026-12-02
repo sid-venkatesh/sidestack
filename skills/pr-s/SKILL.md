@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # pr-s
 
-**Job:** prove tree, **branch + PR**, never `main`. After `/docs-update-s`.
+**Job:** prove tree, **branch + PR**, never `main`. After `/docs-update-s`. When run from **`/oneshot-s`**, completing this skill is **required** unless the review loop exited **stopped** — do not defer commit or PR waiting for a separate “commit please.”
 
 ## 0. Prerequisites
 

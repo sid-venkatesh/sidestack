@@ -1,0 +1,21 @@
+{
+  "name": "sidestack",
+  "owner": {
+    "name": "sid-venkatesh"
+  },
+  "metadata": {
+    "description": "sidestack agent harness for Cursor (install from this GitHub repo — no Cursor marketplace review)."
+  },
+  "plugins": [
+    {
+      "name": "sidestack",
+      "source": ".",
+      "description": "Nine *-s skills with /oneshot-s — plan, build, review loop, docs, PR.",
+      "version": "2.1.1",
+      "homepage": "https://github.com/sid-venkatesh/sidestack",
+      "repository": "https://github.com/sid-venkatesh/sidestack",
+      "license": "MIT",
+      "keywords": ["cursor", "agent", "harness", "oneshot"]
+    }
+  ]
+}

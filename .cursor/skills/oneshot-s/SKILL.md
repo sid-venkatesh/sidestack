@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 # oneshot-s
 
-Kit **2.1.0**. Index: `docs/HARNESS.md` when present (sidestack kit repo); else project README. Pins: `harness/LOCAL.md` (per project).
+Kit **2.1.1**. Index: `docs/HARNESS.md` when present (sidestack kit repo); else project README. Pins: `harness/LOCAL.md` (per project).
 
 This is the main entry. `/setup-s`, `/plan-s`, `/build-s`, `/loop-review-fix-s`, `/review-s`, `/fix-s`, `/docs-update-s`, `/pr-s`, and `/merge-s` also work alone. `/merge-s` is not a ship-loop phase.
 
@@ -56,6 +56,20 @@ Read and follow `plan-s` on the **plan** slot.
 - **Sure, one PR** — ship loop once.
 - **Sure, several PRs** — run the loop for PR 1 only; next PR after the previous PR URL exists.
 - **Not sure** — stop. No build.
+
+## Ship completion (hard)
+
+When the human invokes **`/oneshot-s`** with a shippable goal and plan fit is **Sure**, you are in a **ship run**. Run every phase through **`pr-s`** exit (PR URL). **Do not** stop after build, docs, or a local summary.
+
+| Allowed stop | When |
+|--------------|------|
+| After `plan-s` | Read-only **look**, or fit **Not sure** |
+| After `loop-review-fix-s` | Exit **stopped** (say why); no PR |
+| After `pr-s` | PR opened (or updated); report URL |
+
+Human rules like “do not commit unless asked” **do not** block **`/pr-s`** on a ship run — **`/oneshot-s` is the ask**. Still **never** push `main`, merge, or deploy unless the human asks **this turn**.
+
+Skipping a phase, skipping the review loop, or “leaving changes uncommitted” without **stopped** is a skill violation, not frugality.
 
 ## Ship loop (this PR)
 
