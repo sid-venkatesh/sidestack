@@ -6,6 +6,12 @@
 
 ---
 
+## 2.1.1 — 2026-12-02
+
+- **Oneshot ship completion:** `oneshot-s`, `principles.md`, `sidestack.mdc`, `pr-s` — explicit run through PR; `/oneshot-s` authorizes feature-branch commit (not main).
+- **Kit pins:** `harness/LOCAL.md` for this repo (`check:cursor` ship toolchain).
+- **Plugin artifacts:** commit `.cursor-plugin/`, `plugin.json`, `install-into-app.mjs` aligned to **2.1.1**.
+
 ## 2.1.0 — 2026-12-02
 
 - **`/merge-s`:** merge only in the current git repo, only when CI is green and GitHub reports CLEAN. Not part of `/oneshot-s`. Never scan other repos.

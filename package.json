@@ -4,6 +4,7 @@
   "description": "Cursor agent harness kit",
   "scripts": {
     "sync:cursor": "node scripts/sync-cursor.mjs",
-    "check:cursor": "node scripts/sync-cursor.mjs --check"
+    "check:cursor": "node scripts/sync-cursor.mjs --check",
+    "install:app": "node scripts/install-into-app.mjs"
   }
 }
