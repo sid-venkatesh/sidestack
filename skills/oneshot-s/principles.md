@@ -12,3 +12,4 @@ Read this when any phase needs a rule name. Adapted from pstack; see README attr
 | Separate jobs | Plan does not implement. Build does not review. Review does not author. |
 | Guard context | Route heavy reads to one subagent; keep summaries in the main thread. |
 | Never block | Reversible work proceeds; present the result. Confirm only irreversible acts. |
+| Approve on artifact | For product behavior, approve a PR only after a non-author re-opens the frozen **proof** (CI artifact or cloud-agent capture on the PR) and it matches **done-when**, including the named **failure case**. Diff-only or author-local video does not approve. |

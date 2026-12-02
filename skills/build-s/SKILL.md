@@ -14,7 +14,7 @@ Run on the **`build`** slot from `~/.cursor/rules/sidestack-setup.mdc`: **inheri
 
 ## 0. Contract
 
-plan-s **done when**, **task shape**, **proof**, and §2 rules below.
+plan-s **done when**, **failure case**, **task shape**, **proof** kind, and §2 rules below. Produce or wire the artifact CI/cloud will upload when LOCAL defines how.
 
 ## 1. Procedure
 

@@ -2,23 +2,24 @@
 
 **A minimal agent harness for Cursor** — one entry point, separate jobs, skeptical review, ship on a branch with proof.
 
-Give the agent a **Goal** and **Done when**; it plans, builds, review-fixes in a loop, updates docs, and opens a PR. It does **not** push or merge `main` unless you say so this turn.
+Give the agent a **goal**; plan-s writes **done-when** and **proof** (you only answer when the plan is ambiguous). It builds, review-fixes in a loop, updates docs, opens a PR, and may **approve** when proof on the PR matches done-when. It does **not** merge `main` unless you say so this turn.
 
-**Kit version:** [1.9.1](docs/HARNESS.md) · **Changelog:** [docs/JOURNAL.md](docs/JOURNAL.md) · **Community:** [Discussions](https://github.com/sid-venkatesh/sidestack/discussions)
+**Kit version:** [2.1.0](docs/HARNESS.md) · **Changelog:** [docs/JOURNAL.md](docs/JOURNAL.md) · **Community:** [Discussions](https://github.com/sid-venkatesh/sidestack/discussions)
 
 ---
 
 ## Repo layout (like [pstack](https://github.com/cursor/plugins/tree/main/pstack))
 
 ```text
-skills/           ← source of truth (nine *-s skills + build procedures)
-rules/            ← sidestack.mdc → copy to .cursor/rules/
-docs/             ← HARNESS, JOURNAL, LOCAL.example
-scripts/          ← sync-cursor.mjs (kit dev)
-.cursor/skills/   ← generated in this repo via npm run sync:cursor (Cursor runtime)
+skills/              ← source of truth (ten *-s skills + build procedures)
+rules/               ← sidestack.mdc (plugin + copy into .cursor/rules/)
+.cursor-plugin/      ← plugin.json + marketplace.json (install from GitHub)
+docs/                ← HARNESS, JOURNAL, LOCAL.example
+scripts/             ← sync-cursor.mjs, install-into-app.mjs
+.cursor/skills/      ← generated in this repo via npm run sync:cursor (kit dev)
 ```
 
-In **your app repo**, copy `skills/` → `.cursor/skills/`, `rules/sidestack.mdc` → `.cursor/rules/`, and `docs/LOCAL.example.md` → **`harness/LOCAL.md`** (per-project pins stay under `harness/`).
+In **your app**, install the plugin (skills + rule) or run the install script; either way add **`harness/LOCAL.md`** for repo pins (toolchain, don’t-dos).
 
 ---
 
@@ -32,7 +33,7 @@ In **your app repo**, copy `skills/` → `.cursor/skills/`, `rules/sidestack.mdc
 | Full pstack bills | **Budget-aware setup** — `review count` 1 by default; opt-in second reviewer on pass 1 when stakes need it. |
 | Cheapest tokens always | **Minimum spend that meets Done when** — not cheap globally; scale review depth to the work. |
 
-Inspired by pstack’s discipline, rewritten for Cursor plans, nine skills, and a single **`/oneshot-s`** router. Procedure detail inside the skills is MIT-adapted from pstack — see [Attribution](#attribution).
+Inspired by pstack’s discipline, rewritten for Cursor plans, ten skills, and a single **`/oneshot-s`** router. Procedure detail inside the skills is MIT-adapted from pstack — see [Attribution](#attribution).
 
 **Cursor-first.** Skills are plain markdown; `/setup-s` writes model slots to `~/.cursor/rules/sidestack-setup.mdc`. Other hosts can fork and replace setup.
 
@@ -40,14 +41,28 @@ Inspired by pstack’s discipline, rewritten for Cursor plans, nine skills, and 
 
 ## Try it (≈2 minutes)
 
-1. **Clone** this repo (or copy the folders below into your project).
-2. **Install into Cursor:**
-   - Copy **`skills/`** → `.cursor/skills/`
-   - Copy **`rules/sidestack.mdc`** → `.cursor/rules/`
-   - Or in this repo: `npm run sync:cursor`
-3. Copy [`docs/LOCAL.example.md`](docs/LOCAL.example.md) → **`harness/LOCAL.md`** in your app and fill paths, toolchain, don’t-dos.
-4. Run **`/setup-s`** once (plan, build, review slots + **`review count`**).
-5. Start a task with **`/oneshot-s`** from the `/` menu:
+**A — Cursor plugin (recommended)** — no Cursor marketplace review; you import this repo:
+
+1. **Customize** (sidebar) → add marketplace **From GitHub** → `https://github.com/sid-venkatesh/sidestack`
+2. **Install** the **sidestack** plugin (user or project scope).
+3. In **your app repo**, seed pins (plugin does not write this file):
+
+```bash
+git clone https://github.com/sid-venkatesh/sidestack.git
+node sidestack/scripts/install-into-app.mjs .   # only harness/LOCAL.md if you already use the plugin
+# or full copy path without plugin:
+node sidestack/scripts/install-into-app.mjs /path/to/your-app
+```
+
+4. Edit **`harness/LOCAL.md`** (ship toolchain, paths, don’t-dos).
+5. Run **`/setup-s`** once (plan, build, review slots + **`review count`**).
+6. Start **`/oneshot-s`** from the `/` menu:
+
+**B — Copy only** — clone sidestack and run `node scripts/install-into-app.mjs /path/to/your-app` (same steps 4–6).
+
+**Kit dev** in this repo: `npm run sync:cursor` refreshes `.cursor/` for local editing.
+
+Example task:
 
 ```
 /oneshot-s
@@ -77,7 +92,7 @@ You can run any phase alone. Oneshot reads each `SKILL.md` under `.cursor/skills
 
 ---
 
-## Skills (nine)
+## Skills (ten)
 
 | Skill | Role |
 |-------|------|
@@ -90,6 +105,7 @@ You can run any phase alone. Oneshot reads each `SKILL.md` under `.cursor/skills
 | `/fix-s` | Patch surviving findings |
 | `/docs-update-s` | Docs after review passes |
 | `/pr-s` | Toolchain proof, branch, open PR |
+| `/merge-s` | Merge PRs in **this** repo only, after CI is green |
 
 Canonical files live in [`skills/`](skills/oneshot-s/SKILL.md). Legacy names **`/sync-s`** and **`/push-s`** were renamed to **`/docs-update-s`** and **`/pr-s`** (see [`docs/JOURNAL.md`](docs/JOURNAL.md)).
 
@@ -104,7 +120,7 @@ npm run sync:cursor   # refresh .cursor/ for Cursor
 npm run check:cursor  # CI: fail if .cursor/ is stale
 ```
 
-**`pr-s`** on this repo stages `skills/`, `rules/`, `docs/`, `scripts/`, and the synced `.cursor/` tree.
+**`pr-s`** on this repo stages `skills/`, `rules/`, `docs/`, `scripts/`, `.cursor-plugin/`, `plugin.json`, and the synced `.cursor/` tree.
 
 ---
 
@@ -123,6 +139,7 @@ Deeper rules: [`skills/oneshot-s/principles.md`](skills/oneshot-s/principles.md)
 
 Recent releases ([`docs/JOURNAL.md`](docs/JOURNAL.md)):
 
+- **1.9.2** — Cursor plugin manifest + GitHub marketplace; `install-into-app.mjs` for `harness/LOCAL.md` and copy installs.
 - **1.9.1** — Discussions link; nine skills called out; retired `sync-s` / `push-s` noted in README.
 - **1.9.0** — pstack-style layout: `skills/`, `rules/`, `docs/` + `sync-cursor`.
 - **1.8.3** — README showcase; **1.8** — pstack interiors, `review count`; **1.7** — `loop-review-fix-s`.
@@ -141,7 +158,7 @@ Issues and PRs welcome for kit bugs and doc fixes.
 
 ## Attribution
 
-Procedure detail inside the skills is **adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack)** by Lauren Tan (MIT). sidestack rewrites that material for nine skills, Cursor plan budgets, and `review count` — it does not ship the pstack plugin.
+Procedure detail inside the skills is **adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack)** by Lauren Tan (MIT). sidestack rewrites that material for ten skills, Cursor plan budgets, and `review count` — it does not ship the pstack plugin.
 
 Early versions grew from a personal-site agent kit (history in JOURNAL).
 

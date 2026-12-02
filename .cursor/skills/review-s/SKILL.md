@@ -8,9 +8,9 @@ disable-model-invocation: true
 
 # review-s
 
-**Job:** evaluator. **Not:** author. **Disprove** done-when using the diff.
+**Job:** evaluator. **Not:** author. **Disprove** done-when using the diff and the frozen **proof**.
 
-No new features. No multi-file refactors (fix-s). **No build, no lint.**
+No new features. No multi-file refactors (fix-s). **No build, no lint** except repro commands named in the plan or proof.
 
 Read `~/.cursor/rules/sidestack-setup.mdc` for **`review place`**.
 
@@ -20,12 +20,19 @@ Read `~/.cursor/rules/sidestack-setup.mdc` for **`review place`**.
 ## 0. Anchor
 
 1. Original goal (one sentence).
-2. plan-s **done when**.
-3. Assume wrong until diff proves otherwise. Use `git diff`, not narrative.
+2. plan-s **done when** and **failure case**.
+3. plan-s **proof** kind and where it lives on the PR.
+4. Assume wrong until diff **and** proof (when required) show otherwise.
 
 ## 1. Evidence
 
 `git status`, `git diff`, relevant untracked files for this pass.
+
+For **github-artifact** or **cloud-agent-video**: download or open the linked artifact; do not approve from diff alone. Match what you see to **done-when** and **failure case**. Missing, stale, or author-only capture → **missing proof** row.
+
+For **command**: rerun the named command when safe, or use output committed on the PR; mismatch → row.
+
+For **diff is the proof**: diff review only (docs/skills/kit).
 
 ## 2. What survives
 
@@ -33,11 +40,12 @@ A row survives only when you can show it. A surviving row is a command and outpu
 
 Check, in order:
 
-1. **Done-when** — met, missing, or faked. A named command or screenshot that is not in the diff or the output is **missing**.
-2. **Real behavior** — run the proof the plan named, or read the diff against that behavior. Wrong result, stub, or an edge this change creates and does not handle → row.
-3. **Hidden bug** — a guard, retry, swallow, clamp, or discarded error that hides a state the program should not produce. The row is the producer, not the guard.
-4. **Don't-dos** — `harness/LOCAL.md`, no push to `main`, no merge, unless the human asked this turn.
-5. **Shape** — a smaller diff would still meet done-when.
+1. **Done-when** — met, missing, or faked. Artifact or command that does not show the frozen checks is **missing**.
+2. **Failure case** — shown in proof when product behavior changed; happy-path-only capture → row.
+3. **Real behavior** — proof matches done-when; wrong result, stub, or unhandled edge → row.
+4. **Hidden bug** — a guard, retry, swallow, clamp, or discarded error that hides a state the program should not produce. The row is the producer, not the guard.
+5. **Don't-dos** — `harness/LOCAL.md`, no push to `main`, no merge, unless the human asked this turn.
+6. **Shape** — a smaller diff would still meet done-when.
 
 Style, names, and structure with no wrong behavior do not survive. **Adversarial pass:** take the strongest "done" claim and argue the opposite in a few lines. If you cannot show it, drop it.
 

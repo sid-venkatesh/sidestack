@@ -9,9 +9,9 @@ disable-model-invocation: true
 
 # oneshot-s
 
-Kit **1.9.1**. Index: `docs/HARNESS.md` when present (sidestack kit repo); else project README. Pins: `harness/LOCAL.md` (per project).
+Kit **2.1.0**. Index: `docs/HARNESS.md` when present (sidestack kit repo); else project README. Pins: `harness/LOCAL.md` (per project).
 
-This is the main entry. `/setup-s`, `/plan-s`, `/build-s`, `/loop-review-fix-s`, `/review-s`, `/fix-s`, `/docs-update-s`, and `/pr-s` also work alone.
+This is the main entry. `/setup-s`, `/plan-s`, `/build-s`, `/loop-review-fix-s`, `/review-s`, `/fix-s`, `/docs-update-s`, `/pr-s`, and `/merge-s` also work alone. `/merge-s` is not a ship-loop phase.
 
 Read [principles.md](./principles.md) when a phase needs a named rule.
 
@@ -28,7 +28,7 @@ You create the todo list. After the fit is **Sure**, write one todo per phase fo
 | build-s | This PR's done-when met; files and gaps listed |
 | loop-review-fix-s | **clean** or **stopped** |
 | docs-update-s | Goal pass or fail; docs touched or **none** |
-| pr-s | PR URL, proof on the PR |
+| pr-s | PR URL, proof on the PR, approve when eligible |
 
 ## Run a slot
 
@@ -60,7 +60,7 @@ Read and follow `plan-s` on the **plan** slot.
 ## Ship loop (this PR)
 
 1. `build-s` on the **build** slot (reads `build-s/<shape>.md`).
-2. **Review rigor gate** — if plan-s set **Review rigor:** `review count: 2` + fresh subagent, read setup. When setup has `review count: 1` and/or `review place: same chat`, **ask once**: run **`/setup-s`** now to bump (user is changing setup), or **waive** lean review for this PR only. If they choose bump, Read and follow `setup-s` before the loop. If they waive explicitly, pass **review rigor waived** in the loop brief. Do not skip the ask on substantive code unless plan omitted **Review rigor** (legacy plan).
+2. **Review rigor gate** — skip the bump/waive ask when plan **proof** is **github-artifact** or **cloud-agent-video** (attested proof path). Otherwise, if plan-s set **Review rigor:** `review count: 2` + fresh subagent, read setup. When setup has `review count: 1` and/or `review place: same chat`, **ask once**: run **`/setup-s`** to bump, or **waive** lean review for this PR only. If they choose bump, Read and follow `setup-s` before the loop. If they waive explicitly, pass **review rigor waived** in the loop brief.
 3. `loop-review-fix-s` with frozen brief + task shape (+ waived flag if any).
 4. **clean** → `docs-update-s`, then `pr-s`. **stopped** → report; no PR.
 
@@ -76,4 +76,4 @@ UI when unspecified: repo components or shadcn. No new design system in this kit
 
 ## Safety
 
-No push to `main`, no merge, no deploy unless the human asks this turn. Follow `harness/LOCAL.md`.
+No push to `main`, no merge, no deploy unless the human asks this turn. Merging is **`/merge-s` only**, and that skill stays in the git repo it was started in. Follow `harness/LOCAL.md`.

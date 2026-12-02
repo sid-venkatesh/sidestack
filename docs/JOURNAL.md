@@ -6,6 +6,20 @@
 
 ---
 
+## 2.1.0 — 2026-12-02
+
+- **`/merge-s`:** merge only in the current git repo, only when CI is green and GitHub reports CLEAN. Not part of `/oneshot-s`. Never scan other repos.
+
+## 2.0.0 — 2026-12-02
+
+- **Done-when:** plan-s infers done-when, failure case, and proof; user asks only when ambiguous.
+- **Proof bus:** github-artifact, cloud-agent-video, command, diff (docs-only); review re-opens artifacts; pr-s **Verification** body + optional `gh pr review --approve`; not merge.
+- **Oneshot:** skip review-rigor bump/waive ask when attested proof; kit **2.0.0**; LOCAL.example **Proof** section.
+
+## 1.9.2 — 2026-12-02
+
+- **Install:** `.cursor-plugin/plugin.json`, `marketplace.json`, root `plugin.json`; `scripts/install-into-app.mjs`; README/HARNESS install paths (GitHub marketplace, no catalog gate).
+
 ## 1.9.1 — 2026-12-01
 
 - README: Discussions link for dogfood stories; explicit nine-skill list; note retired `sync-s` / `push-s` names; `oneshot-s` kit version aligned to 1.9.1.
