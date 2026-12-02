@@ -11,7 +11,7 @@ disable-model-invocation: true
 
 ## 0. Prerequisites
 
-Review-s **No findings**, docs-update-s done, goal true.
+Review-s **No findings**, docs-update-s done, goal true. Frozen **proof** is on or linked from the PR (or **diff is the proof** for docs-only).
 
 ## 1. Toolchain
 
@@ -25,14 +25,30 @@ No secrets in commit. **Never** `git push origin main`. **Never** merge unless h
 
 ## 3. Stage this pass
 
-`git status`; stage files for **this pass**. **Kit repo passes:** `skills/`, `rules/`, `docs/`, `scripts/`, then run **`npm run sync:cursor`** and stage `.cursor/` if this repo ships the generated tree. **App repo passes:** `.cursor/skills/`, `.cursor/rules/`, project docs. Do not commit `.env` or secrets.
+`git status`; stage files for **this pass**. **Kit repo passes:** `skills/`, `rules/`, `docs/`, `scripts/`, `.cursor-plugin/`, `plugin.json`, then run **`npm run sync:cursor`** and stage `.cursor/` if this repo ships the generated tree. **App repo passes:** `.cursor/skills/`, `.cursor/rules/`, project docs. Do not commit `.env` or secrets.
 
 ## 4. Open PR
 
 On a **feature branch** (not default protected branch): commit (1–2 sentences), `git push -u origin HEAD`, `gh pr create` or update the existing PR.
 
-The PR body includes this PR's proof from plan-s: the command and its output, a link to a screenshot on the branch, or the line "diff is the proof." Do not open the PR without that proof.
+Body: under 40 lines, `##` headings in order (drop empty): **Why**, **What changed**, **Scope**, **Tradeoffs**, **Blast radius**, **Verification**.
 
-## 5. Report
+**Verification** must link the frozen proof: Actions run URL + artifact name, cloud-agent capture on the PR, command output pasted or attached, or `diff is the proof` for docs-only. Do not open the PR without **Verification** filled.
 
-Toolchain, branch, commit, **PR URL**, production **pending human merge** per LOCAL deploy notes.
+## 5. Approve (not merge)
+
+When **all** are true, run `gh pr review --approve` (or equivalent) on this PR:
+
+- Frozen **done-when** and **failure case** (if any) are satisfied per review and proof.
+- **Proof** is **github-artifact**, **cloud-agent-video**, **command**, or **diff is the proof** (docs-only).
+- For product behavior, proof was produced by CI or a non-author cloud agent—not author-local-only capture.
+- Review loop exited **clean**.
+- No don't-dos from `harness/LOCAL.md`.
+
+Otherwise leave the PR open without approval and say what is missing.
+
+**Never** merge unless the human asks this turn.
+
+## 6. Report
+
+Toolchain, branch, commit, **PR URL**, approval yes/no, production **pending human merge** per LOCAL deploy notes.

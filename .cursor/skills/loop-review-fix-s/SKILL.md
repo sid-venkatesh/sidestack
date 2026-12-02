@@ -16,7 +16,7 @@ Read [principles.md](../oneshot-s/principles.md) for evidence and budget rules.
 
 ## 0. Brief
 
-Frozen **goal**, **done-when**, **proof**, **task shape**, and **Review rigor** (plus **review rigor waived** if oneshot set it) from plan-s / orchestrator. If invoked alone, restate or ask once for what is missing.
+Frozen **goal**, **done-when**, **failure case**, **proof** (kind + link when known), **task shape**, and **Review rigor** (plus **review rigor waived** if oneshot set it) from plan-s / orchestrator. If invoked alone, restate or ask once for what is missing.
 
 Do not shrink done-when between passes.
 

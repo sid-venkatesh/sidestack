@@ -28,6 +28,18 @@ Minimum reads before changing code:
 - UI changes: stale-response guards, unmount, no duplicate in-flight fetches on touched paths.
 - When Done when is met: list files changed, gaps, then **`/loop-review-fix-s`** (or **`/review-s`** alone; no self-review).
 
+## Proof (`/plan-s`, `/review-s`, `/pr-s`)
+
+How this repo attaches evidence agents can re-open without the author:
+
+| Field | Example |
+|-------|---------|
+| CI workflow | `.github/workflows/verify.yml` |
+| Artifact names | `playwright-report`, `e2e-video` |
+| Cloud agent | Cursor cloud agent posts capture on PR; author does not upload local-only video for approval |
+
+**github-artifact** when CI uploads logs, traces, junit, or video. **cloud-agent-video** when only a cloud walkthrough covers the flow. **command** for CLI-only. **diff is the proof** for docs/skills/kit prose only.
+
 ## Review don't-dos
 
 Extend only what this repo needs, e.g.:
