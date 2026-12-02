@@ -46,4 +46,4 @@ npm run check:cursor
 
 ## Deploy (`/pr-s`)
 
-Feature branch + PR. Humans merge via GitHub or **`/merge-s`** when CI is green.
+Feature branch + PR. **`/merge-s`** runs the ship toolchain above, fixes failures, then merges this repo.

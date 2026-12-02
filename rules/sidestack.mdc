@@ -15,6 +15,6 @@ sidestack kit: `/oneshot-s` and `setup-s` … `pr-s` in `.cursor/skills/`. Revie
 
 **Proof:** Plan-s writes **done-when**; the user does not have to. Product behavior needs a **proof** artifact on the PR (CI upload or cloud agent). **`/pr-s`** may **`gh pr review --approve`** when review is clean and proof matches—**never** merge unless the human asks this turn.
 
-**Ship (hard rule):** Agents **never** push `main`, **never** merge PRs, unless the human explicitly asks **this turn**. **`/pr-s`** = prove, feature branch, **open PR** (approve when eligible). **`/merge-s`** is the only merge path: current git repo only, CI green, never another repo on the machine.
+**Ship (hard rule):** Agents **never** push `main`, **never** merge PRs, unless the human explicitly asks **this turn**. **`/pr-s`** = prove, feature branch, **open PR** (approve when eligible). **`/merge-s`** is the only merge path: current git repo only, run that repo's checks, fix and update docs if they fail, then merge. Never another repo.
 
 **`/oneshot-s` ship runs:** plan → build → loop-review-fix → docs-update → **`pr-s`**. Do not stop early. Invoking **`/oneshot-s`** for a shippable goal authorizes feature-branch commit and PR open; that is not “commit without being asked.”
