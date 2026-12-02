@@ -1,6 +1,6 @@
 # Harness (canonical index)
 
-**Version:** 2.1.1 · **Changelog:** [JOURNAL.md](./JOURNAL.md)
+**Version:** 2.2.0 · **Changelog:** [JOURNAL.md](./JOURNAL.md)
 
 **sidestack** is the public agent kit (pstack-style layout). **Source of truth:** `skills/`, `rules/`, `docs/`. **Cursor runtime:** `.cursor/skills/`, `.cursor/rules/` (generated via `npm run sync:cursor` in this repo, or copy manually in yours).
 
@@ -49,4 +49,4 @@ Read-only questions: `/oneshot-s` stops after `/plan-s` with the answer — no s
 
 **Kit dev:** after editing `skills/` or `rules/`, run `npm run sync:cursor` (or `npm run check:cursor` in CI).
 
-**Ship:** **`/pr-s`** = toolchain + **branch + open PR**. **`/merge-s`** merges in this repo only, after CI is green. Agents never push or merge `main` unless you ask this turn.
+**Ship:** **`/pr-s`** = toolchain + **branch + open PR**. **`/merge-s`** runs this repo's checks, fixes failures, updates docs, then merges. Agents never push or merge `main` unless you ask this turn.

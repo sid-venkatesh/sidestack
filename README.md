@@ -4,7 +4,7 @@
 
 Give the agent a **goal**; plan-s writes **done-when** and **proof** (you only answer when the plan is ambiguous). It builds, review-fixes in a loop, updates docs, opens a PR, and may **approve** when proof on the PR matches done-when. It does **not** merge `main` unless you say so this turn.
 
-**Kit version:** [2.1.1](docs/HARNESS.md) · **Changelog:** [docs/JOURNAL.md](docs/JOURNAL.md) · **Community:** [Discussions](https://github.com/sid-venkatesh/sidestack/discussions)
+**Kit version:** [2.2.0](docs/HARNESS.md) · **Changelog:** [docs/JOURNAL.md](docs/JOURNAL.md) · **Community:** [Discussions](https://github.com/sid-venkatesh/sidestack/discussions)
 
 ---
 
@@ -105,7 +105,7 @@ You can run any phase alone. Oneshot reads each `SKILL.md` under `.cursor/skills
 | `/fix-s` | Patch surviving findings |
 | `/docs-update-s` | Docs after review passes |
 | `/pr-s` | Toolchain proof, branch, open PR |
-| `/merge-s` | Merge PRs in **this** repo only, after CI is green |
+| `/merge-s` | This repo only: run checks, fix, update docs, then merge |
 
 Canonical files live in [`skills/`](skills/oneshot-s/SKILL.md). Legacy names **`/sync-s`** and **`/push-s`** were renamed to **`/docs-update-s`** and **`/pr-s`** (see [`docs/JOURNAL.md`](docs/JOURNAL.md)).
 
@@ -139,6 +139,7 @@ Deeper rules: [`skills/oneshot-s/principles.md`](skills/oneshot-s/principles.md)
 
 Recent releases ([`docs/JOURNAL.md`](docs/JOURNAL.md)):
 
+- **2.2.0** — **`/merge-s`** runs this repo's checks, fixes, updates docs, then merges.
 - **2.1.1** — Oneshot must run through **`/pr-s`**; kit `harness/LOCAL.md`; ship plugin artifacts.
 - **2.1.0** — **`/merge-s`**, plan-s done-when/proof, PR approve when proof matches.
 - **1.9.2** — Cursor plugin manifest + GitHub marketplace; `install-into-app.mjs` for `harness/LOCAL.md` and copy installs.

@@ -6,6 +6,10 @@
 
 ---
 
+## 2.2.0 — 2026-12-02
+
+- **`/merge-s`:** run this repo's ship toolchain, send failures through `loop-review-fix-s` and `docs-update-s`, then merge. An empty GitHub check list is not a skip after that run passes. Still this repo only.
+
 ## 2.1.1 — 2026-12-02
 
 - **Oneshot ship completion:** `oneshot-s`, `principles.md`, `sidestack.mdc`, `pr-s` — explicit run through PR; `/oneshot-s` authorizes feature-branch commit (not main).
