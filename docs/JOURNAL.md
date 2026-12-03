@@ -6,6 +6,10 @@
 
 ---
 
+## 2.3.1 — 2026-12-03
+
+- Rename skills to **`-s` suffix**: `/tiktok-brain-s`, `/chat-handoff-s` (all kit skills use `-s`).
+
 ## 2.3.0 — 2026-12-03
 
 - **github-artifact default:** kit + app `verify` workflows upload `verify-proof`; LOCAL.example / plan-s / pr-s pin it. Apps get workflow via `install-into-app`.

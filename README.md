@@ -4,14 +4,14 @@
 
 Give the agent a **goal**; plan-s writes **done-when** and **proof** (you only answer when the plan is ambiguous). It builds, review-fixes in a loop, updates docs, opens a PR, and may **approve** when proof on the PR matches done-when. It does **not** merge `main` unless you say so this turn.
 
-**Kit version:** [2.3.0](docs/HARNESS.md) · **Changelog:** [docs/JOURNAL.md](docs/JOURNAL.md) · **Community:** [Discussions](https://github.com/sid-venkatesh/sidestack/discussions)
+**Kit version:** [2.3.1](docs/HARNESS.md) · **Changelog:** [docs/JOURNAL.md](docs/JOURNAL.md) · **Community:** [Discussions](https://github.com/sid-venkatesh/sidestack/discussions)
 
 ---
 
 ## Repo layout (like [pstack](https://github.com/cursor/plugins/tree/main/pstack))
 
 ```text
-skills/              ← source of truth (*-s skills + tiktok-brain / chat-handoff)
+skills/              ← source of truth (all *-s skills, incl. tiktok-brain-s / chat-handoff-s)
 rules/               ← sidestack.mdc + tiktok-brain.mdc
 templates/github/    ← verify-app.yml → app `.github/workflows/verify.yml`
 .cursor-plugin/      ← plugin.json + marketplace.json (install from GitHub)

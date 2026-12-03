@@ -1,11 +1,12 @@
 ---
-name: tiktok-brain
+name: tiktok-brain-s
 description: >-
-  Force short plain answers: exact ask first, never too much at once.
-  Use when the human says tiktok brain, keep it short, or replies feel essay-like.
+  sidestack /tiktok-brain-s — force short plain answers: exact ask first, never
+  too much at once. Use when the human says tiktok brain, keep it short, or
+  replies feel essay-like.
 ---
 
-# TikTok brain
+# tiktok-brain-s
 
 Read and obey `rules/tiktok-brain.mdc` (runtime: `.cursor/rules/tiktok-brain.mdc`).
 
