@@ -52,24 +52,19 @@ async function compareDir(srcDir, destDir) {
 async function main() {
   const skillsSrc = join(root, "skills");
   const skillsDest = join(root, ".cursor", "skills");
-  const rulesSrc = join(root, "rules", "sidestack.mdc");
-  const rulesDest = join(root, ".cursor", "rules", "sidestack.mdc");
+  const rulesSrc = join(root, "rules");
+  const rulesDest = join(root, ".cursor", "rules");
 
   if (check) {
     const skillsCmp = await compareDir(skillsSrc, skillsDest);
-    let ruleOk = true;
-    try {
-      const a = await readFile(rulesSrc);
-      const b = await readFile(rulesDest);
-      ruleOk = hash(a) === hash(b);
-    } catch {
-      ruleOk = false;
-    }
+    const rulesCmp = await compareDir(rulesSrc, rulesDest);
     const bad =
       skillsCmp.missing.length ||
       skillsCmp.extra.length ||
       skillsCmp.changed.length ||
-      !ruleOk;
+      rulesCmp.missing.length ||
+      rulesCmp.extra.length ||
+      rulesCmp.changed.length;
     if (bad) {
       console.error("sync-cursor --check failed:");
       if (skillsCmp.missing.length)
@@ -77,8 +72,13 @@ async function main() {
       if (skillsCmp.extra.length)
         console.error("  extra in .cursor/skills:", skillsCmp.extra.join(", "));
       if (skillsCmp.changed.length)
-        console.error("  changed:", skillsCmp.changed.join(", "));
-      if (!ruleOk) console.error("  rules/sidestack.mdc out of sync");
+        console.error("  skills changed:", skillsCmp.changed.join(", "));
+      if (rulesCmp.missing.length)
+        console.error("  missing in .cursor/rules:", rulesCmp.missing.join(", "));
+      if (rulesCmp.extra.length)
+        console.error("  extra in .cursor/rules:", rulesCmp.extra.join(", "));
+      if (rulesCmp.changed.length)
+        console.error("  rules changed:", rulesCmp.changed.join(", "));
       console.error("Run: npm run sync:cursor");
       process.exit(1);
     }
@@ -87,8 +87,7 @@ async function main() {
   }
 
   await copyTree(skillsSrc, skillsDest);
-  await mkdir(join(root, ".cursor", "rules"), { recursive: true });
-  await cp(rulesSrc, rulesDest);
+  await copyTree(rulesSrc, rulesDest);
   console.log("sync-cursor: copied skills/ → .cursor/skills/, rules/ → .cursor/rules/");
 }
 

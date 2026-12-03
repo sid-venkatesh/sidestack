@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 # oneshot-s
 
-Kit **2.2.0**. Index: `docs/HARNESS.md` when present (sidestack kit repo); else project README. Pins: `harness/LOCAL.md` (per project).
+Kit **2.3.0**. Index: `docs/HARNESS.md` when present (sidestack kit repo); else project README. Pins: `harness/LOCAL.md` (per project).
 
 This is the main entry. `/setup-s`, `/plan-s`, `/build-s`, `/loop-review-fix-s`, `/review-s`, `/fix-s`, `/docs-update-s`, `/pr-s`, and `/merge-s` also work alone. `/merge-s` is not a ship-loop phase.
 
@@ -59,15 +59,20 @@ Read and follow `plan-s` on the **plan** slot.
 
 ## Ship completion (hard)
 
-When the human invokes **`/oneshot-s`** with a shippable goal and plan fit is **Sure**, you are in a **ship run**. Run every phase through **`pr-s`** exit (PR URL). **Do not** stop after build, docs, or a local summary.
+You are in a **ship run** when either:
+
+- the human invokes **`/oneshot-s`** with a shippable goal and plan fit is **Sure**, or
+- plan fit is already **Sure** and the human says **build** / **get it done** / **ship** / **`/build-s`** for that plan.
+
+On a ship run: run **build → loop-review-fix → docs-update → pr-s** through **`pr-s`** exit (PR URL). **Do not** stop after build, docs, or a local summary waiting for another human command.
 
 | Allowed stop | When |
 |--------------|------|
-| After `plan-s` | Read-only **look**, or fit **Not sure** |
+| After `plan-s` | Read-only **look**, or fit **Not sure** (wait for confirm / Method Challenge) |
 | After `loop-review-fix-s` | Exit **stopped** (say why); no PR |
 | After `pr-s` | PR opened (or updated); report URL |
 
-Human rules like “do not commit unless asked” **do not** block **`/pr-s`** on a ship run — **`/oneshot-s` is the ask**. Still **never** push `main`, merge, or deploy unless the human asks **this turn**.
+Human rules like “do not commit unless asked” **do not** block **`/pr-s`** on a ship run — **oneshot or post-Sure build is the ask**. Still **never** push `main`, merge, or deploy unless the human asks **this turn**.
 
 Skipping a phase, skipping the review loop, or “leaving changes uncommitted” without **stopped** is a skill violation, not frugality.
 

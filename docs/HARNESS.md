@@ -1,20 +1,20 @@
 # Harness (canonical index)
 
-**Version:** 2.2.0 · **Changelog:** [JOURNAL.md](./JOURNAL.md)
+**Version:** 2.3.0 · **Changelog:** [JOURNAL.md](./JOURNAL.md)
 
-**sidestack** is the public agent kit (pstack-style layout). **Source of truth:** `skills/`, `rules/`, `docs/`. **Cursor runtime:** `.cursor/skills/`, `.cursor/rules/` (generated via `npm run sync:cursor` in this repo, or copy manually in yours).
+**sidestack** is the public agent kit (pstack-style layout). **Source of truth:** `skills/`, `rules/`, `docs/`, `templates/`. **Cursor runtime:** `.cursor/skills/`, `.cursor/rules/` (generated via `npm run sync:cursor` in this repo, or copy manually in yours).
 
 ## Install in your project
 
 **Plugin:** Customize → marketplace from GitHub → `sid-venkatesh/sidestack` → install **sidestack** (uses `.cursor-plugin/marketplace.json` — not the official Cursor catalog).
 
-**App pins:** the plugin loads skills and `sidestack.mdc`; each app still needs **`harness/LOCAL.md`**. From a sidestack clone:
+**App pins:** the plugin loads skills and rules; each app still needs **`harness/LOCAL.md`** + **`.github/workflows/verify.yml`**. From a sidestack clone:
 
 ```bash
 node scripts/install-into-app.mjs /path/to/your-app
 ```
 
-Or copy by hand: **`skills/`** → `.cursor/skills/`, **`rules/sidestack.mdc`** → `.cursor/rules/`, [`LOCAL.example.md`](./LOCAL.example.md) → **`harness/LOCAL.md`**. Fill pins; run **`/setup-s`** once; then **`/oneshot-s`**.
+That copies skills, all `rules/*.mdc` (including tiktok-brain), seeds LOCAL if missing, and adds **`verify.yml`** (artifact `verify-proof`) if missing. Fill LOCAL pins; run **`/setup-s`** once; then **`/oneshot-s`**.
 
 Maintained on **Cursor**. Other hosts fork the kit and replace `/setup-s` (or pins in `LOCAL.md`) for that tool.
 
@@ -44,8 +44,10 @@ Read-only questions: `/oneshot-s` stops after `/plan-s` with the answer — no s
 | Docs update | `/docs-update-s` |
 | PR | `/pr-s` |
 | Merge | `/merge-s` (this repo only; not part of oneshot) |
+| Short answers | `/tiktok-brain` (also always-on rule) |
+| Chat export | `/chat-handoff` |
 
-3× review⇄fix max via `/loop-review-fix-s`. Plan writes **done-when** (user need not). Product behavior: proof on PR via **CI artifact** or **cloud-agent** video; review re-opens it; **`/pr-s`** may **approve** when clean—never merge without human. **`review count`** in setup: 1 default, 2 when no attested proof yet. **Spend:** minimum that meets done-when—not cheap globally (`skills/oneshot-s/principles.md`). Always-on rule: `.cursor/rules/sidestack.mdc`. Build interiors: `build-s/bug.md`, `feature.md`, `refactor.md`.
+3× review⇄fix max via `/loop-review-fix-s`. Plan writes **done-when** (user need not). App/product PRs: **github-artifact** from `verify` (`verify-proof`); UI taste may also need **cloud-agent-video**. **`/pr-s`** always includes a **Test** link; may **approve** when clean—never merge without human. **`review count`** in setup: 1 default, 2 when no attested proof yet. **Spend:** minimum that meets done-when—not cheap globally (`skills/oneshot-s/principles.md`). Always-on rules: `sidestack.mdc`, `tiktok-brain.mdc`. Build interiors: `build-s/bug.md`, `feature.md`, `refactor.md`.
 
 **Kit dev:** after editing `skills/` or `rules/`, run `npm run sync:cursor` (or `npm run check:cursor` in CI).
 

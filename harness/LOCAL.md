@@ -23,10 +23,21 @@ Repo-specific pins for the **sidestack kit repo**. App repos copy from `docs/LOC
 - **No** full toolchain until **`/pr-s`** unless this file says otherwise. Editor lints OK during build.
 - **`/oneshot-s` ship runs** must reach **`/pr-s`** (see `oneshot-s` Ship completion).
 
+## Proof (`/plan-s`, `/review-s`, `/pr-s`)
+
+| Field | Value |
+|-------|--------|
+| CI workflow | `.github/workflows/verify.yml` |
+| Artifact name | `verify-proof` |
+| Cloud agent | N/A for kit prose; use **diff is the proof** for skills/docs-only |
+
+Kit PRs: **github-artifact** from `verify` (runs `npm run check:cursor`). Docs/skills-only may still use **diff is the proof** when no product runtime changed.
+
 ## Review don't-dos
 
 - No merging PRs unless human asks this turn (`/merge-s` only).
 - No production deploy.
+- Conflicts on `/merge-s`: skip + report close-vs-restack; never auto-rebase.
 
 ## Docs update (`/docs-update-s`)
 

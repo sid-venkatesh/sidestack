@@ -30,15 +30,15 @@ Minimum reads before changing code:
 
 ## Proof (`/plan-s`, `/review-s`, `/pr-s`)
 
-How this repo attaches evidence agents can re-open without the author:
+App repos using sidestack **must** ship a verify workflow (install copies `templates/github/verify-app.yml` → `.github/workflows/verify.yml` if missing). Product PRs prove with the **github-artifact**, not Vercel-green alone.
 
-| Field | Example |
-|-------|---------|
+| Field | Pin |
+|-------|-----|
 | CI workflow | `.github/workflows/verify.yml` |
-| Artifact names | `playwright-report`, `e2e-video` |
-| Cloud agent | Cursor cloud agent posts capture on PR; author does not upload local-only video for approval |
+| Artifact name | `verify-proof` (or rename here + in the workflow) |
+| Cloud agent | Cursor cloud agent capture on PR when UI/taste CI cannot cover; author-local video does **not** approve |
 
-**github-artifact** when CI uploads logs, traces, junit, or video. **cloud-agent-video** when only a cloud walkthrough covers the flow. **command** for CLI-only. **diff is the proof** for docs/skills/kit prose only.
+**github-artifact** = default for app/product behavior. **cloud-agent-video** = add-on for flows CI cannot see. **command** for CLI-only. **diff is the proof** for docs/skills/kit prose only.
 
 ## Review don't-dos
 
