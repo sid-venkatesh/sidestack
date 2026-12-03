@@ -6,6 +6,14 @@
 
 ---
 
+## 2.3.0 — 2026-12-03
+
+- **github-artifact default:** kit + app `verify` workflows upload `verify-proof`; LOCAL.example / plan-s / pr-s pin it. Apps get workflow via `install-into-app`.
+- **tiktok-brain** always-on rule + skill; **chat-handoff** skill.
+- **plan-s:** visual align + Method/Challenge; **oneshot:** post-Sure build/ship completes through pr-s; **pr-s:** required Test link.
+- **merge-s:** skipped dirty PRs → report close-vs-restack (no auto-rebase).
+- **sync-cursor:** copies all `rules/*.mdc`.
+
 ## 2.2.0 — 2026-12-02
 
 - **`/merge-s`:** run this repo's ship toolchain, send failures through `loop-review-fix-s` and `docs-update-s`, then merge. An empty GitHub check list is not a skip after that run passes. Still this repo only.

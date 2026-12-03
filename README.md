@@ -4,22 +4,23 @@
 
 Give the agent a **goal**; plan-s writes **done-when** and **proof** (you only answer when the plan is ambiguous). It builds, review-fixes in a loop, updates docs, opens a PR, and may **approve** when proof on the PR matches done-when. It does **not** merge `main` unless you say so this turn.
 
-**Kit version:** [2.2.0](docs/HARNESS.md) · **Changelog:** [docs/JOURNAL.md](docs/JOURNAL.md) · **Community:** [Discussions](https://github.com/sid-venkatesh/sidestack/discussions)
+**Kit version:** [2.3.0](docs/HARNESS.md) · **Changelog:** [docs/JOURNAL.md](docs/JOURNAL.md) · **Community:** [Discussions](https://github.com/sid-venkatesh/sidestack/discussions)
 
 ---
 
 ## Repo layout (like [pstack](https://github.com/cursor/plugins/tree/main/pstack))
 
 ```text
-skills/              ← source of truth (ten *-s skills + build procedures)
-rules/               ← sidestack.mdc (plugin + copy into .cursor/rules/)
+skills/              ← source of truth (*-s skills + tiktok-brain / chat-handoff)
+rules/               ← sidestack.mdc + tiktok-brain.mdc
+templates/github/    ← verify-app.yml → app `.github/workflows/verify.yml`
 .cursor-plugin/      ← plugin.json + marketplace.json (install from GitHub)
 docs/                ← HARNESS, JOURNAL, LOCAL.example
 scripts/             ← sync-cursor.mjs, install-into-app.mjs
 .cursor/skills/      ← generated in this repo via npm run sync:cursor (kit dev)
 ```
 
-In **your app**, install the plugin (skills + rule) or run the install script; either way add **`harness/LOCAL.md`** for repo pins (toolchain, don’t-dos).
+In **your app**, install the plugin or run the install script — you get skills, rules, **`harness/LOCAL.md`**, and a **`verify`** workflow that uploads **`verify-proof`**. Fill LOCAL pins (toolchain + Proof).
 
 ---
 

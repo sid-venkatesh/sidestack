@@ -1,14 +1,14 @@
 ---
 name: plan-s
 description: >-
-  sidestack /plan-s — scope, task shape, PR list, done-when. No code. Callable
-  alone; /oneshot-s is the main entry.
+  sidestack /plan-s — visual align, Method+Challenge, done-when, PR list. No
+  code. Callable alone; /oneshot-s is the main entry.
 disable-model-invocation: true
 ---
 
 # plan-s
 
-**Job:** think. **Not:** implement, review, or ship. No product code. No full toolchain.
+**Job:** align on **what it looks like and how it works**. **Not:** implement, review, or ship. No product code. No full toolchain.
 
 Run on the **`plan`** slot from `~/.cursor/rules/sidestack-setup.mdc`: **inherit** in this chat, else one subagent with that slug and this skill.
 
@@ -16,7 +16,7 @@ Read [principles.md](../oneshot-s/principles.md) when a rule would change the pl
 
 ## 0. Fresh intent
 
-One-sentence **goal** from the user's message. They do **not** need to type **done-when** or **proof**; you write both and freeze them for later phases.
+One-sentence **goal** from the user's message. They do **not** need to type **done-when** or **proof**; you write both later from the visual plan.
 
 Restate the goal and the **smallest change** that meets it before anything else.
 
@@ -28,7 +28,39 @@ For read-only requests: **task shape: look** — answer with evidence; done-when
 
 Read `harness/LOCAL.md` **Discover** + **Proof** (if present) + paths for the area being changed. Add project docs LOCAL names.
 
-## 2. Task shape
+## 2. Visual align (product / UI / media) — **before** Sure
+
+**Do visual align** when the goal changes **what someone sees, hears, or clicks** (UI, video/audio plate, editor, preview).
+
+**Skip visual** (still run §2b when the approach is a heuristic that’s easy to get wrong):
+
+- Pure **backend** / API / scripts / infra / data jobs with no user-visible surface
+- **Docs / skills / kit** only
+- Bug fix with **no** UX change
+
+Backend bar is not a mock — it is **lean / no slop**, error-free, reliable (principles).
+
+When visual **is** required:
+
+1. Lean visual plan (canvas preferred; else short wire in chat):
+   - **What plays / what you see** — media or main surface
+   - **Screen** — one mock of the main UI
+   - **Loop** — 3–6 steps of how the human uses it
+   - **Not this** — one wrong interpretation to kill
+2. **No technical specs** unless the human asked this turn. Agent picks tech in build-s.
+3. **Method + Challenge** when §2b applies — before asking for confirm.
+4. Fit stays **Not sure** until the human **confirms** the visual (and Method when §2b applied) — or waives: “skip visual, ship”.
+5. After confirm: freeze **Done when** + **Failure case** from the visual, then Fit **Sure**.
+
+## 2b. Method + Challenge (when easy to get wrong)
+
+**When:** heuristics, sensors/signals, ranking, taste rules, “quiet but playing”, anything the human cannot validate from the mock alone.
+
+**Method (plain language):** what signal/rule you will try, and what happens when it fires.
+
+**Challenge (required once before Sure):** argue **against** that Method in a few lines — cost, false positives/negatives, when it is worse than today — then mitigations or an alternate. Fit stays **Not sure** until the human accepts (or picks the alternate).
+
+## 3. Task shape
 
 Pick one:
 
@@ -42,66 +74,56 @@ Pick one:
 
 On **included-only** subscriptions (see setup file): treat **perf** as **bug** or **feature** with a measured done-when. Do not require trace tooling the user cannot afford.
 
-If behavior crosses a function boundary, note the **data shape** (types, module boundaries) before specs.
+**Data shape** (types, modules) is for **build-s**, not the visual plan — only note it after human confirm if a boundary must be frozen.
 
 If two designs can be settled by running something, name the **run** in the plan. Do not ask the user to choose without that run.
 
-## 3. Output
+## 4. Output (after visual confirm, or if visual skipped)
 
-- Scope, touch points, out of scope, risks
-- **Task shape:** (one word from the table)
-- **Data shape** (if any)
-- **Done when** for this PR (first PR if several) — observable checks you derived from the goal, not a quote the user must supply
-- **Failure case** — one edge or break the change must handle; proof must show it when product behavior changes
-- **Blast radius** — the one fact that makes the change safe, and how to show it (command or clip)
-- **Proof** — see below
-- **Review rigor** (see below)
-
-### Done when (you write it)
-
-Bullets the build and review phases can test. Include happy path and **failure case** for bug, feature, refactor, and perf.
+- Scope, out of scope (plain language)
+- **Task shape:** (one word)
+- **Done when** — observable checks (from the visual when §2 applied; else from the goal)
+- **Failure case**
+- **Blast radius** — one safety fact + how to show it
+- **Proof**
+- **Review rigor**
 
 ### Proof
 
 | Kind | When |
 |------|------|
-| **github-artifact** | CI can run the check; workflow uploads log, trace, junit, or video; PR links the run + artifact name |
-| **cloud-agent-video** | UI or flow CI does not cover; a cloud agent (not the author) walks done-when and attaches capture to the PR |
-| **command** | CLI/library with no UI; named command + output on the PR (or in artifact) |
-| **diff is the proof** | **docs / skills / kit prose only** — not product behavior |
+| **github-artifact** | **Default for app/product PRs** when LOCAL pins `.github/workflows/verify.yml` (from `templates/github/verify-app.yml`). CI uploads log/trace/junit/video; PR links run + artifact name (`verify-proof` unless LOCAL renames). |
+| **cloud-agent-video** | UI/flow CI cannot cover (taste/media feel); non-author cloud agent capture on the PR — **in addition to** github-artifact when both apply |
+| **command** | CLI/library; named command + output on the PR |
+| **diff is the proof** | docs/skills/kit only |
 
-Local-only screenshots or author-recorded video are fallback capture only; they do not satisfy **github-artifact** or **cloud-agent-video** for approval.
+If the app has **no** verify workflow yet: product code must either add it this PR (copy the template) or use **cloud-agent-video** / **command** with **review count: 2** + fresh subagent.
 
-Read `harness/LOCAL.md` **Proof** for upload workflow names and cloud-agent notes when present.
+Read `harness/LOCAL.md` **Proof** when present.
 
 ### Review rigor
 
 When fit is **Sure** and task shape is **bug**, **feature**, **refactor**, or **perf**:
 
-- If **proof** is **github-artifact** or **cloud-agent-video**, set **Review rigor:** attested proof — reviewer re-opens the artifact; `review count` from setup (default 1).
-- If **proof** is **command** or product code changes without a CI/cloud artifact path yet, set **Review rigor:** `review count: 2` and **fresh subagent** for pass 1 until LOCAL defines an artifact path.
-- If the change is **docs/skills/kit only**, set **Review rigor:** follow setup (usually `review count: 1`); **proof** is **diff is the proof**.
+- If **proof** is **github-artifact** or **cloud-agent-video**: attested proof; `review count` from setup.
+- If **proof** is **command** or product code without CI/cloud artifact path: **review count: 2** + **fresh subagent** until LOCAL defines an artifact path.
+- Docs/skills only: follow setup; **diff is the proof**.
 
 **look** / **Not sure:** omit **Review rigor**.
 
-Waive only when the user explicitly says so this turn (e.g. hotfix, already reviewed elsewhere).
+### Fit
 
-### Fit (end here)
+- **Not sure** — waiting on visual confirm / Method Challenge, or missing info. **No build.**
+- **Sure, one PR.** / **Sure, several PRs.** — after visual confirm/waive when §2 applies; otherwise when Done when is clear.
 
-- **Sure, one PR.** — one done-when + proof.
-- **Sure, several PRs.** — ordered list. Each line: title, done-when, failure case, depends on, proof, files it may touch.
-- **Not sure.** — what is missing. No build handoff.
+## 5. Plan lean
 
-Wide work is several PRs, not one blob. If the list cannot be finished in this repo with the saved budget, **Not sure**.
+Constraints, not line-by-line tech. **small** vs **wide**. Wide = several PRs.
 
-## 4. Plan lean
+## 6. Handoff
 
-Constraints, not line-by-line spec. **small** vs **wide**. Wide means several PRs.
+**look** → answer and stop.
 
-## 5. Handoff
+**Not sure** → stop (show visual; wait).
 
-**look** → deliver answer and stop.
-
-**Not sure** → stop.
-
-Otherwise: **task shape** + fit → **`/build-s`** for the **first PR only** (no code in plan-s).
+**Sure** → **`/build-s`** for the **first PR only** (no code in plan-s).

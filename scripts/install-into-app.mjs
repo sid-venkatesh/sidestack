@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Install sidestack into an app repo: *-s skills, sidestack.mdc, harness/LOCAL.md.
- * Use when you are not installing the Cursor plugin, or to seed harness/LOCAL.md after plugin install.
+ * Install sidestack into an app repo: *-s skills, rules, harness/LOCAL.md,
+ * and (if missing) `.github/workflows/verify.yml` from the app template.
  *
- * Usage: node scripts/install-into-app.mjs <app-root> [--force-local]
+ * Usage: node scripts/install-into-app.mjs <app-root> [--force-local] [--force-verify]
  */
 import { cp, mkdir, access, readdir, stat } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -12,10 +12,13 @@ import { fileURLToPath } from "node:url";
 const kitRoot = join(fileURLToPath(import.meta.url), "..", "..");
 const args = process.argv.slice(2).filter((a) => a !== "--");
 const forceLocal = args.includes("--force-local");
+const forceVerify = args.includes("--force-verify");
 const appArg = args.find((a) => !a.startsWith("--"));
 
 function usage() {
-  console.error("Usage: node scripts/install-into-app.mjs <app-root> [--force-local]");
+  console.error(
+    "Usage: node scripts/install-into-app.mjs <app-root> [--force-local] [--force-verify]",
+  );
   process.exit(1);
 }
 
@@ -42,6 +45,18 @@ async function mergeSkillDirs(srcSkills, destSkills) {
   return n;
 }
 
+async function mergeRuleFiles(srcRules, destRules) {
+  await mkdir(destRules, { recursive: true });
+  const entries = await readdir(srcRules, { withFileTypes: true });
+  let n = 0;
+  for (const e of entries) {
+    if (!e.isFile() || !e.name.endsWith(".mdc")) continue;
+    await cp(join(srcRules, e.name), join(destRules, e.name), { force: true });
+    n++;
+  }
+  return n;
+}
+
 async function main() {
   if (!appArg) usage();
 
@@ -53,17 +68,18 @@ async function main() {
 
   const skillCount = await mergeSkillDirs(
     join(kitRoot, "skills"),
-    join(appRoot, ".cursor", "skills")
+    join(appRoot, ".cursor", "skills"),
+  );
+  const ruleCount = await mergeRuleFiles(
+    join(kitRoot, "rules"),
+    join(appRoot, ".cursor", "rules"),
   );
 
-  const destRulesDir = join(appRoot, ".cursor", "rules");
-  await mkdir(destRulesDir, { recursive: true });
-  await cp(join(kitRoot, "rules", "sidestack.mdc"), join(destRulesDir, "sidestack.mdc"), {
-    force: true,
-  });
-
   const destLocal = join(appRoot, "harness", "LOCAL.md");
-  const hasLocal = await access(destLocal).then(() => true, () => false);
+  const hasLocal = await access(destLocal).then(
+    () => true,
+    () => false,
+  );
   let localNote = "unchanged (already exists)";
   if (!hasLocal || forceLocal) {
     await mkdir(join(appRoot, "harness"), { recursive: true });
@@ -74,11 +90,31 @@ async function main() {
         : "created from LOCAL.example.md";
   }
 
+  const destVerify = join(appRoot, ".github", "workflows", "verify.yml");
+  const hasVerify = await access(destVerify).then(
+    () => true,
+    () => false,
+  );
+  let verifyNote = "unchanged (already exists)";
+  if (!hasVerify || forceVerify) {
+    await mkdir(join(appRoot, ".github", "workflows"), { recursive: true });
+    await cp(join(kitRoot, "templates", "github", "verify-app.yml"), destVerify, {
+      force: true,
+    });
+    verifyNote =
+      forceVerify && hasVerify
+        ? "overwritten from templates/github/verify-app.yml"
+        : "created from templates/github/verify-app.yml";
+  }
+
   console.log(`sidestack → ${appRoot}`);
   console.log(`  .cursor/skills/  (${skillCount} skill dirs)`);
-  console.log(`  .cursor/rules/sidestack.mdc`);
+  console.log(`  .cursor/rules/   (${ruleCount} rules)`);
   console.log(`  harness/LOCAL.md   ${localNote}`);
-  console.log("Next: edit harness/LOCAL.md (ship toolchain), run /setup-s once, then /oneshot-s.");
+  console.log(`  .github/workflows/verify.yml   ${verifyNote}`);
+  console.log(
+    "Next: edit harness/LOCAL.md (ship toolchain + Proof pins), run /setup-s once, then /oneshot-s.",
+  );
 }
 
 main().catch((err) => {

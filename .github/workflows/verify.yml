@@ -1,0 +1,37 @@
+# sidestack kit verify — ships as the kit's own github-artifact proof path
+name: verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install
+        run: npm ci || npm install
+      - name: check:cursor
+        run: npm run check:cursor
+      - name: Write proof summary
+        if: always()
+        run: |
+          mkdir -p proof
+          {
+            echo "repo=sidestack"
+            echo "check=npm run check:cursor"
+            echo "status=${{ job.status }}"
+            echo "sha=${{ github.sha }}"
+            echo "ref=${{ github.ref }}"
+          } > proof/summary.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verify-proof
+          path: proof/

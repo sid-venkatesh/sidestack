@@ -67,3 +67,5 @@ No `--repo` override. Do not delete the branch unless they asked **this turn**.
 ## 4. Report
 
 Repo `owner/name`. For each PR: checks run, fix loop or not, docs update or not, merged or skipped, and why.
+
+For **skipped** conflicted/dirty PRs: list them and say **human picks close vs restack** — do **not** auto-close, rebase, or force-push.
