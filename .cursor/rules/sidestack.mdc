@@ -7,7 +7,7 @@ sidestack kit: `/oneshot-s` and `setup-s` … `pr-s` in `.cursor/skills/`. Revie
 
 **Separate jobs:** plan does not implement; build does not review; review does not author; fix only surviving review rows.
 
-**TikTok brain:** short plain answers — exact ask first; never too much at once (`.cursor/rules/tiktok-brain.mdc`). Bloated chat → `/chat-handoff`.
+**TikTok brain:** short plain answers — exact ask first; never too much at once (`.cursor/rules/tiktok-brain.mdc`, `/tiktok-brain-s`). Bloated chat → `/chat-handoff-s`.
 
 **Visual when UX:** User-visible UI/UX/product → lean visual plan → confirm → Sure. Heuristics → Method + Challenge before Sure. Backend/docs/no-UX → skip visual; lean + reliable.
 

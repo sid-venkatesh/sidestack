@@ -1,6 +1,6 @@
 # Harness (canonical index)
 
-**Version:** 2.3.0 · **Changelog:** [JOURNAL.md](./JOURNAL.md)
+**Version:** 2.3.1 · **Changelog:** [JOURNAL.md](./JOURNAL.md)
 
 **sidestack** is the public agent kit (pstack-style layout). **Source of truth:** `skills/`, `rules/`, `docs/`, `templates/`. **Cursor runtime:** `.cursor/skills/`, `.cursor/rules/` (generated via `npm run sync:cursor` in this repo, or copy manually in yours).
 
@@ -14,7 +14,7 @@
 node scripts/install-into-app.mjs /path/to/your-app
 ```
 
-That copies skills, all `rules/*.mdc` (including tiktok-brain), seeds LOCAL if missing, and adds **`verify.yml`** (artifact `verify-proof`) if missing. Fill LOCAL pins; run **`/setup-s`** once; then **`/oneshot-s`**.
+That copies skills, all `rules/*.mdc` (including tiktok-brain), seeds LOCAL if missing, and adds **`verify.yml`** (artifact `verify-proof`) if missing. Fill LOCAL pins; run **`/setup-s`** once; then **`/oneshot-s`**. Skill folders always end in **`-s`**.
 
 Maintained on **Cursor**. Other hosts fork the kit and replace `/setup-s` (or pins in `LOCAL.md`) for that tool.
 
@@ -44,8 +44,8 @@ Read-only questions: `/oneshot-s` stops after `/plan-s` with the answer — no s
 | Docs update | `/docs-update-s` |
 | PR | `/pr-s` |
 | Merge | `/merge-s` (this repo only; not part of oneshot) |
-| Short answers | `/tiktok-brain` (also always-on rule) |
-| Chat export | `/chat-handoff` |
+| Short answers | `/tiktok-brain-s` (also always-on rule) |
+| Chat export | `/chat-handoff-s` |
 
 3× review⇄fix max via `/loop-review-fix-s`. Plan writes **done-when** (user need not). App/product PRs: **github-artifact** from `verify` (`verify-proof`); UI taste may also need **cloud-agent-video**. **`/pr-s`** always includes a **Test** link; may **approve** when clean—never merge without human. **`review count`** in setup: 1 default, 2 when no attested proof yet. **Spend:** minimum that meets done-when—not cheap globally (`skills/oneshot-s/principles.md`). Always-on rules: `sidestack.mdc`, `tiktok-brain.mdc`. Build interiors: `build-s/bug.md`, `feature.md`, `refactor.md`.
 

@@ -1,12 +1,12 @@
 ---
-name: chat-handoff
+name: chat-handoff-s
 description: >-
-  Export a short copy-paste chat summary to start a fresh chat without losing
-  the thread. Use when the human says handoff, export chat, summarize for new
-  chat, chat too big, or start clean.
+  sidestack /chat-handoff-s — export a short copy-paste chat summary to start a
+  fresh chat without losing the thread. Use when the human says handoff, export
+  chat, summarize for new chat, chat too big, or start clean.
 ---
 
-# Chat handoff
+# chat-handoff-s
 
 **Job:** one pasteable card for a **new chat**. Not a diary.
 
@@ -29,7 +29,7 @@ Repos / files: <only what the new chat must open>
 
 ## Rules
 
-- TikTok brain: short lines, plain words, no essay.
+- `/tiktok-brain-s`: short lines, plain words, no essay.
 - Max ~15 lines inside the fence. Cut ruthlessly.
 - Prefer links (PR URL, branch) over history.
 - Do **not** paste old tool logs, diffs, or “we tried X then Y”.
