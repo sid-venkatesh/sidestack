@@ -21,4 +21,4 @@ sidestack kit: `/oneshot-s` and `setup-s` … `pr-s` in `.cursor/skills/`. Revie
 
 **Ship (hard rule):** Agents **never** push `main`, **never** merge PRs, unless the human explicitly asks **this turn**. **`/pr-s`** = prove, feature branch, **open PR** (approve when eligible). **`/merge-s`** is the only merge path: current git repo only, run that repo's checks, fix and update docs if they fail, then merge. Never another repo. Conflicts → skip + report close-vs-restack; do **not** auto-rebase.
 
-**Ship runs:** `/oneshot-s` with Sure, **or** human **build** / **get it done** / **ship** after plan Sure → build → loop-review-fix → docs-update → **`pr-s`**. Do not stop early. That ask authorizes feature-branch commit + PR open; still never push/merge `main` unless asked this turn.
+**Ship runs:** **`/oneshot-s`** only — with Sure, run build → loop-review-fix → docs-update → **`pr-s`** without stopping early. Lone **`/plan-s`**, **`/build-s`**, etc. do **their job and stop**; they do not chain. That oneshot ask authorizes feature-branch commit + PR open; still never push/merge `main` unless asked this turn.

@@ -4,7 +4,7 @@
 
 Give the agent a **goal**; plan-s writes **done-when** and **proof** (you only answer when the plan is ambiguous). It builds, review-fixes in a loop, updates docs, opens a PR, and may **approve** when proof on the PR matches done-when. It does **not** merge `main` unless you say so this turn.
 
-**Kit version:** [2.3.1](docs/HARNESS.md) · **Changelog:** [docs/JOURNAL.md](docs/JOURNAL.md) · **Community:** [Discussions](https://github.com/sid-venkatesh/sidestack/discussions)
+**Kit version:** [2.3.2](docs/HARNESS.md) · **Changelog:** [docs/JOURNAL.md](docs/JOURNAL.md) · **Community:** [Discussions](https://github.com/sid-venkatesh/sidestack/discussions)
 
 ---
 
@@ -89,7 +89,7 @@ flowchart LR
   F --> G["/pr-s"]
 ```
 
-You can run any phase alone. Oneshot reads each `SKILL.md` under `.cursor/skills/` and does not skip phases after a **Sure** fit.
+You can run any phase alone — each stops at its own exit. Only **`/oneshot-s`** auto-chains phases after a **Sure** fit (reads each `SKILL.md` under `.cursor/skills/`).
 
 ---
 

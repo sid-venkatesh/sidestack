@@ -1,6 +1,6 @@
 # Harness (canonical index)
 
-**Version:** 2.3.1 · **Changelog:** [JOURNAL.md](./JOURNAL.md)
+**Version:** 2.3.2 · **Changelog:** [JOURNAL.md](./JOURNAL.md)
 
 **sidestack** is the public agent kit (pstack-style layout). **Source of truth:** `skills/`, `rules/`, `docs/`, `templates/`. **Cursor runtime:** `.cursor/skills/`, `.cursor/rules/` (generated via `npm run sync:cursor` in this repo, or copy manually in yours).
 
@@ -26,7 +26,7 @@ Goal: …
 Done when: …
 ```
 
-`/oneshot-s` is the main entry. The other skills work alone. Oneshot reads each phase skill and follows it. It will not build when the plan is **Not sure** the goal can be finished.
+`/oneshot-s` is the main entry and the **only** skill that auto-chains phases (plan → build → review loop → docs → PR). The other skills work alone — each stops at its own exit. Oneshot reads each phase skill and follows it. It will not build when the plan is **Not sure** the goal can be finished.
 
 Read-only questions: `/oneshot-s` stops after `/plan-s` with the answer — no ship pipeline.
 

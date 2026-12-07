@@ -57,10 +57,10 @@ Only **yes** rows. None → **No findings.**
 
 Trivial typos/dead imports: inline only. Else → fix-s.
 
-## 4. Next
+## 4. Exit (stop here)
 
-Return table only. Do not fix-s in this turn.
+Return the table only. Do not fix-s in this turn. Do not invoke the next phase.
 
-- Called from **`/loop-review-fix-s`** → the loop decides fix-s or exit.
-- Called alone → high/medium **yes** means hand off to `/fix-s` or run `/loop-review-fix-s` for the full loop.
-- **No findings** → if alone, stop; if `/oneshot-s`, orchestrator runs `/docs-update-s` then `/pr-s`.
+- Inside **`/loop-review-fix-s`** → return to the loop; it decides fix-s or exit. This skill does not call fix-s.
+- Invoked alone → **stop** after the table. You may say in one line what the human could run next (`/fix-s`, `/loop-review-fix-s`). Do not run them.
+- **`/oneshot-s`** alone auto-chains after a **clean** loop; review-s never runs docs-update or pr-s.

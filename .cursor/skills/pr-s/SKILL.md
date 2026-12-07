@@ -1,7 +1,8 @@
 ---
 name: pr-s
 description: >-
-  sidestack /pr-s — prove, branch, open PR. Never main. Part of /oneshot-s.
+  sidestack /pr-s — prove, branch, open PR. Never main. Callable alone;
+  only /oneshot-s auto-chains from prior phases.
 disable-model-invocation: true
 ---
 
@@ -17,7 +18,7 @@ Review-s **No findings**, docs-update-s done, goal true. Frozen **proof** is on 
 
 Run commands from `harness/LOCAL.md` **Ship toolchain** (e.g. `npm run build` && `npm run lint`).
 
-Fail → fix-s/build-s, docs-update-s if needed, pr-s again.
+Fail → fix in this chat per fix-s/build-s rules if the human asked to ship this turn; else **stop** and report. Do not auto-invoke other phase skills. Re-run pr-s only when pr-s is still the active ask.
 
 ## 2. Git safety
 

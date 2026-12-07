@@ -10,6 +10,7 @@ Read this when any phase needs a rule name. Adapted from pstack; see README attr
 | Attack the premise | Two review fails on the same premise → stop; test the premise before another fix. |
 | Budget | **Minimum spend that still meets done-when**—not cheap for cheap's sake. Aim for pstack-grade accuracy on substantive work; a slightly thinner kit is OK, silent under-review is not. Scale reviewers and subagents to stakes (proof, code vs docs-only). Do not spawn what setup did not buy. One at a time. |
 | Separate jobs | Plan does not implement. Build does not review. Review does not author. |
+| Phase chaining | Only **`/oneshot-s`** auto-runs the next phase. Any other `-s` skill stops at its exit. |
 | Ship completion | On **`/oneshot-s`** with fit **Sure**, run through **`pr-s`** unless read-only or loop **stopped**. Feature-branch commit + open PR are part of the job, not optional polish. |
 | Guard context | Route heavy reads to one subagent; keep summaries in the main thread. |
 | Never block | Reversible work proceeds; present the result. Confirm only irreversible acts. |
