@@ -24,11 +24,11 @@ High → medium → low (one-liners). Disagree → **Skipped** + reason.
 - Fix the first wrong decision, not the line where it showed up. A guard is a fix only when that state is legitimate. If it should never happen, fix whatever produced it.
 - Same fault in more than one place → fix the pattern.
 - Re-run the proof the plan named when there is one.
-- No full toolchain until `/pr-s`. ReadLints OK.
+- No full toolchain until `/push-s`. ReadLints OK.
 
 ## 3. Exit (stop here)
 
-Report **Fixed** / **Skipped** / **Still open**. **Stop.** Do not invoke review, loop, docs-update, or pr-s.
+Report **Fixed** / **Skipped** / **Still open**. **Stop.** Do not invoke review, loop, docs-update, or push-s.
 
 - Inside **`/loop-review-fix-s`** → return to the loop for the next pass.
-- Invoked alone → one-line hint only (`/review-s` or `/loop-review-fix-s`). No docs-update or pr-s until a **clean** loop (via loop or oneshot).
+- Invoked alone → one-line hint only (`/review-s` or `/loop-review-fix-s`). No docs-update or push-s until a **clean** loop (via loop or oneshot).

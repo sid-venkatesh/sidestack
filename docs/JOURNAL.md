@@ -6,6 +6,10 @@
 
 ---
 
+## 2.4.0 — 2026-12-07
+
+- **Ship:** **`/push-s`** only — CI gate, then **push `main`**; **`/pr-s`** and **`/merge-s`** removed. Review before push (no PR workflow). Pins: `LOCAL.md`, `sidestack.mdc`, `HARNESS.md`, `README.md`.
+
 ## 2.3.2 — 2026-12-07
 
 - **Phase chaining:** only **`/oneshot-s`** auto-runs plan → build → review loop → docs → PR; every other `-s` skill stops at its own exit (`principles.md`, `sidestack.mdc`, phase skills).

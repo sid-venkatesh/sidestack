@@ -19,7 +19,7 @@ Human asks to hand off / export / summarize for a new chat, or the thread is blo
 ```text
 HANDOFF
 Goal: <one line>
-Now: <what’s true right now — PR/branch/files>
+Now: <what’s true right now — branch/`main` commit/files>
 Broken: <what still fails, or none>
 Next: <one next slice only>
 Don’t: <landmines / out of scope>
@@ -31,7 +31,7 @@ Repos / files: <only what the new chat must open>
 
 - `/tiktok-brain-s`: short lines, plain words, no essay.
 - Max ~15 lines inside the fence. Cut ruthlessly.
-- Prefer links (PR URL, branch) over history.
+- Prefer links (`main` commit, branch) over history.
 - Do **not** paste old tool logs, diffs, or “we tried X then Y”.
 - If multiple open goals: pick the **active** one; list others under Don’t as “later: …”.
 - End after the fence with one line: **Paste into a new Agent chat.**

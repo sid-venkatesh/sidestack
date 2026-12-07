@@ -2,7 +2,7 @@
 name: docs-update-s
 description: >-
   sidestack /docs-update-s — update docs after review passes. Callable alone;
-  only /oneshot-s chains to pr-s.
+  only /oneshot-s chains to push-s (gate + push main).
 disable-model-invocation: true
 ---
 
@@ -30,4 +30,4 @@ Do not edit `skills/*-s` or shared `docs/HARNESS.md` unless the human asked. Kit
 
 ## 2. Exit (stop here)
 
-Goal pass/fail; docs touched or **none**. **Stop.** Do not invoke **`/pr-s`** — only **`/oneshot-s`** continues to pr-s after this exit.
+Goal pass/fail; docs touched or **none**. **Stop.** Do not invoke **`/push-s`** — only **`/oneshot-s`** continues to gate + push `main` after this exit.

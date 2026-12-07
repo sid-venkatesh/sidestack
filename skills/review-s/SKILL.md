@@ -21,7 +21,7 @@ Read `~/.cursor/rules/sidestack-setup.mdc` for **`review place`**.
 
 1. Original goal (one sentence).
 2. plan-s **done when** and **failure case**.
-3. plan-s **proof** kind and where it lives on the PR.
+3. plan-s **proof** kind and where it will live on the commit / CI run.
 4. Assume wrong until diff **and** proof (when required) show otherwise.
 
 ## 1. Evidence
@@ -30,7 +30,7 @@ Read `~/.cursor/rules/sidestack-setup.mdc` for **`review place`**.
 
 For **github-artifact** or **cloud-agent-video**: download or open the linked artifact; do not approve from diff alone. Match what you see to **done-when** and **failure case**. Missing, stale, or author-only capture → **missing proof** row.
 
-For **command**: rerun the named command when safe, or use output committed on the PR; mismatch → row.
+For **command**: rerun the named command when safe, or use output in the diff/commit message; mismatch → row.
 
 For **diff is the proof**: diff review only (docs/skills/kit).
 
@@ -44,7 +44,7 @@ Check, in order:
 2. **Failure case** — shown in proof when product behavior changed; happy-path-only capture → row.
 3. **Real behavior** — proof matches done-when; wrong result, stub, or unhandled edge → row.
 4. **Hidden bug** — a guard, retry, swallow, clamp, or discarded error that hides a state the program should not produce. The row is the producer, not the guard.
-5. **Don't-dos** — `harness/LOCAL.md`, no push to `main`, no merge, unless the human asked this turn.
+5. **Don't-dos** — `harness/LOCAL.md`, no push to `main` until **`/push-s`**, no PRs, no deploy, unless the human asked this turn.
 6. **Shape** — a smaller diff would still meet done-when.
 
 Style, names, and structure with no wrong behavior do not survive. **Adversarial pass:** take the strongest "done" claim and argue the opposite in a few lines. If you cannot show it, drop it.
@@ -63,4 +63,4 @@ Return the table only. Do not fix-s in this turn. Do not invoke the next phase.
 
 - Inside **`/loop-review-fix-s`** → return to the loop; it decides fix-s or exit. This skill does not call fix-s.
 - Invoked alone → **stop** after the table. You may say in one line what the human could run next (`/fix-s`, `/loop-review-fix-s`). Do not run them.
-- **`/oneshot-s`** alone auto-chains after a **clean** loop; review-s never runs docs-update or pr-s.
+- **`/oneshot-s`** alone auto-chains after a **clean** loop; review-s never runs docs-update or push-s.

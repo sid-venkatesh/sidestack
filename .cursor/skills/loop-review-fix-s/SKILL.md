@@ -28,7 +28,7 @@ Read `~/.cursor/rules/sidestack-setup.mdc` for **`review`**, **`review place`**,
 - **fix-s** — **build** slot.
 - **review count** defaults to **1** if the line is missing.
 
-**Docs-only** applies only when **every** change in scope is docs, kit markdown under `docs/`, or skills prose—then force **review count: 1** for this loop even if setup says 2. Mixed product-code + docs diffs follow plan **Review rigor** and setup; do not skim code because part of the PR is markdown.
+**Docs-only** applies only when **every** change in scope is docs, kit markdown under `docs/`, or skills prose—then force **review count: 1** for this loop even if setup says 2. Mixed product-code + docs diffs follow plan **Review rigor** and setup; do not skim code because part of the slice is markdown.
 
 If the brief includes **review rigor waived**, pass 1 may stay at one reviewer; say so in the report. Waive does not excuse skipping evidence on product code.
 
@@ -72,6 +72,6 @@ You own the todos.
 | Premise | if stopped on premise |
 | Open findings | if stopped on cap |
 
-**When clean:** orchestrator runs `docs-update-s` then `pr-s`. This skill does not.
+**When clean:** orchestrator runs `docs-update-s` then `push-s` (gate + push `main`). This skill does not.
 
-**When stopped:** return the table only. No docs-update-s, no pr-s, unless the human asks this turn.
+**When stopped:** return the table only. No docs-update, no push, unless the human asks this turn.

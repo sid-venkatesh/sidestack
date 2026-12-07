@@ -1,7 +1,7 @@
 ---
 name: plan-s
 description: >-
-  sidestack /plan-s — visual align, Method+Challenge, done-when, PR list. No
+  sidestack /plan-s — visual align, Method+Challenge, done-when, slice list. No
   code. Callable alone; /oneshot-s is the main entry.
 disable-model-invocation: true
 ---
@@ -92,12 +92,12 @@ If two designs can be settled by running something, name the **run** in the plan
 
 | Kind | When |
 |------|------|
-| **github-artifact** | **Default for app/product PRs** when LOCAL pins `.github/workflows/verify.yml` (from `templates/github/verify-app.yml`). CI uploads log/trace/junit/video; PR links run + artifact name (`verify-proof` unless LOCAL renames). |
-| **cloud-agent-video** | UI/flow CI cannot cover (taste/media feel); non-author cloud agent capture on the PR — **in addition to** github-artifact when both apply |
-| **command** | CLI/library; named command + output on the PR |
+| **github-artifact** | **Default for app/product ships** when LOCAL pins `.github/workflows/verify.yml`. CI uploads log/trace/junit/video; commit on `main` links run + artifact (`verify-proof` unless LOCAL renames). |
+| **cloud-agent-video** | UI/taste CI cannot cover; screenshot/video proof on the commit or linked capture — **in addition to** github-artifact when both apply |
+| **command** | CLI/library; named command + output on the commit or CI log |
 | **diff is the proof** | docs/skills/kit only |
 
-If the app has **no** verify workflow yet: product code must either add it this PR (copy the template) or use **cloud-agent-video** / **command** with **review count: 2** + fresh subagent.
+If the app has **no** verify workflow yet: product code must either add it this slice (copy the template) or use **cloud-agent-video** / **command** with **review count: 2** + fresh subagent.
 
 Read `harness/LOCAL.md` **Proof** when present.
 
@@ -114,11 +114,11 @@ When fit is **Sure** and task shape is **bug**, **feature**, **refactor**, or **
 ### Fit
 
 - **Not sure** — waiting on visual confirm / Method Challenge, or missing info. **No build.**
-- **Sure, one PR.** / **Sure, several PRs.** — after visual confirm/waive when §2 applies; otherwise when Done when is clear.
+- **Sure, one slice.** / **Sure, several slices.** — after visual confirm/waive when §2 applies; otherwise when Done when is clear.
 
 ## 5. Plan lean
 
-Constraints, not line-by-line tech. **small** vs **wide**. Wide = several PRs.
+Constraints, not line-by-line tech. **small** vs **wide**. Wide = several slices (sequential ships to `main`).
 
 ## 6. Exit (stop here)
 
@@ -126,4 +126,4 @@ Constraints, not line-by-line tech. **small** vs **wide**. Wide = several PRs.
 
 **Not sure** → stop (show visual; wait).
 
-**Sure** → output the frozen plan (first PR if several). **Stop.** No code in plan-s. Do **not** invoke build-s — only **`/oneshot-s`** continues to build after this exit.
+**Sure** → output the frozen plan (first slice if several). **Stop.** No code in plan-s. Do **not** invoke build-s — only **`/oneshot-s`** continues to build after this exit.

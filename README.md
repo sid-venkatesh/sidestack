@@ -1,10 +1,10 @@
 # sidestack
 
-**A minimal agent harness for Cursor** — one entry point, separate jobs, skeptical review, ship on a branch with proof.
+**A minimal agent harness for Cursor** — one entry point, separate jobs, skeptical review, ship to **`main`** behind a gate.
 
-Give the agent a **goal**; plan-s writes **done-when** and **proof** (you only answer when the plan is ambiguous). It builds, review-fixes in a loop, updates docs, opens a PR, and may **approve** when proof on the PR matches done-when. It does **not** merge `main` unless you say so this turn.
+Give the agent a **goal**; plan-s writes **done-when** and **proof** (you only answer when the plan is ambiguous). It builds, review-fixes in a loop, updates docs, then **`/push-s`**: toolchain gate → **push `main`**. **No PRs.**
 
-**Kit version:** [2.3.2](docs/HARNESS.md) · **Changelog:** [docs/JOURNAL.md](docs/JOURNAL.md) · **Community:** [Discussions](https://github.com/sid-venkatesh/sidestack/discussions)
+**Kit version:** [2.4.0](docs/HARNESS.md) · **Changelog:** [docs/JOURNAL.md](docs/JOURNAL.md) · **Community:** [Discussions](https://github.com/sid-venkatesh/sidestack/discussions)
 
 ---
 
@@ -71,7 +71,7 @@ Goal: Add retry to the upload client when the network drops.
 Done when: Unit test fails without retry and passes with; README mentions backoff.
 ```
 
-Read-only questions use the same skill — it stops after **`/plan-s`** with an answer (no PR).
+Read-only questions use the same skill — it stops after **`/plan-s`** with an answer (no ship).
 
 **Orchestrator index:** [`docs/HARNESS.md`](docs/HARNESS.md)
 
@@ -86,7 +86,7 @@ flowchart LR
   C --> D["/build-s"]
   D --> E["/loop-review-fix-s"]
   E --> F["/docs-update-s"]
-  F --> G["/pr-s"]
+  F --> G["/push-s"]
 ```
 
 You can run any phase alone — each stops at its own exit. Only **`/oneshot-s`** auto-chains phases after a **Sure** fit (reads each `SKILL.md` under `.cursor/skills/`).
@@ -99,16 +99,15 @@ You can run any phase alone — each stops at its own exit. Only **`/oneshot-s`*
 |-------|------|
 | `/oneshot-s` | Router |
 | `/setup-s` | Cursor plan; plan/build/review slots and **`review count`** |
-| `/plan-s` | Task shape, PR list, done-when, proof, review rigor |
+| `/plan-s` | Task shape, slice list, done-when, proof, review rigor |
 | `/build-s` | Implement (bug / feature / refactor procedures) |
 | `/loop-review-fix-s` | Loop review then fix until **clean** or **stopped** |
 | `/review-s` | One adversarial review pass |
 | `/fix-s` | Patch surviving findings |
 | `/docs-update-s` | Docs after review passes |
-| `/pr-s` | Toolchain proof, branch, open PR |
-| `/merge-s` | This repo only: run checks, fix, update docs, then merge |
+| `/push-s` | Gate (toolchain + proof), rebase, push **`main`** |
 
-Canonical files live in [`skills/`](skills/oneshot-s/SKILL.md). Legacy names **`/sync-s`** and **`/push-s`** were renamed to **`/docs-update-s`** and **`/pr-s`** (see [`docs/JOURNAL.md`](docs/JOURNAL.md)).
+Canonical files live in [`skills/`](skills/oneshot-s/SKILL.md). Legacy: **`/sync-s`** → **`/docs-update-s`**; **`/pr-s`** / **`/merge-s`** retired in **2.4.0** (see [`docs/JOURNAL.md`](docs/JOURNAL.md)).
 
 ---
 
@@ -121,7 +120,7 @@ npm run sync:cursor   # refresh .cursor/ for Cursor
 npm run check:cursor  # CI: fail if .cursor/ is stale
 ```
 
-**`pr-s`** on this repo stages `skills/`, `rules/`, `docs/`, `scripts/`, `.cursor-plugin/`, `plugin.json`, and the synced `.cursor/` tree.
+**`/push-s`** on this repo stages `skills/`, `rules/`, `docs/`, `scripts/`, `.cursor-plugin/`, `plugin.json`, and the synced `.cursor/` tree.
 
 ---
 
@@ -129,7 +128,7 @@ npm run check:cursor  # CI: fail if .cursor/ is stale
 
 - **Separate jobs** — fresh intent each phase; frozen goal and done-when after plan.
 - **Adversarial review** — second reviewer on pass 1 only when setup has `review count: 2` (not docs-only loops).
-- **Minimum spend** — rigor matches **Done when**; build/lint/tests mainly on **`/pr-s`** per `harness/LOCAL.md`.
+- **Minimum spend** — rigor matches **Done when**; build/lint/tests mainly on **`/push-s`** per `harness/LOCAL.md`.
 - **Smallest change** that meets Done when.
 
 Deeper rules: [`skills/oneshot-s/principles.md`](skills/oneshot-s/principles.md)
@@ -156,7 +155,7 @@ Issues and PRs welcome for kit bugs and doc fixes.
 
 ## Ship rule
 
-**`/pr-s`** runs your toolchain (from `harness/LOCAL.md`), then **branch + open PR**. Agents do **not** push or merge `main` unless you ask that turn.
+**`/push-s`** runs your toolchain (from `harness/LOCAL.md`), then **push `main`** after review is clean. **No PRs.**
 
 ---
 

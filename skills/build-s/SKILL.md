@@ -1,7 +1,7 @@
 ---
 name: build-s
 description: >-
-  sidestack /build-s — implement the current PR's done-when after /plan-s.
+  sidestack /build-s — implement the current slice's done-when after /plan-s.
   Callable alone; /oneshot-s is the main entry.
 disable-model-invocation: true
 ---
@@ -33,7 +33,7 @@ From `harness/LOCAL.md` **Build constraints**:
 
 - Only done-when. No drive-by refactors.
 - UI/runtime guards on changed paths when LOCAL requires them.
-- **No** full toolchain until **`/pr-s`**. ReadLints OK.
+- **No** full toolchain until **`/push-s`**. ReadLints OK.
 
 ## 3. Exit (stop here)
 

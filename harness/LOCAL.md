@@ -19,11 +19,11 @@ Repo-specific pins for the **sidestack kit repo**. App repos copy from `docs/LOC
 ## Build constraints (`/build-s`)
 
 - Implement **only** Done when — no drive-by refactors.
-- **Agents never push or merge `main`** unless the human asks **this turn**.
-- **No** full toolchain until **`/pr-s`** unless this file says otherwise. Editor lints OK during build.
-- **`/oneshot-s` ship runs** must reach **`/pr-s`** (see `oneshot-s` Ship completion).
+- **No** full toolchain until **`/push-s`** unless this file says otherwise. Editor lints OK during build.
+- **`/oneshot-s` ship runs** must reach **`/push-s`** (see `oneshot-s` Ship completion).
+- Push to **`main`** happens only in **`/push-s`** after review is **clean** and the gate passes (or the human invokes **`/push-s`** this turn).
 
-## Proof (`/plan-s`, `/review-s`, `/pr-s`)
+## Proof (`/plan-s`, `/review-s`, `/push-s`)
 
 | Field | Value |
 |-------|--------|
@@ -31,13 +31,13 @@ Repo-specific pins for the **sidestack kit repo**. App repos copy from `docs/LOC
 | Artifact name | `verify-proof` |
 | Cloud agent | N/A for kit prose; use **diff is the proof** for skills/docs-only |
 
-Kit PRs: **github-artifact** from `verify` (runs `npm run check:cursor`). Docs/skills-only may still use **diff is the proof** when no product runtime changed.
+Kit ships: **github-artifact** from `verify` on the **`main` commit** (runs `npm run check:cursor`). Docs/skills-only may use **diff is the proof** when no product runtime changed.
 
 ## Review don't-dos
 
-- No merging PRs unless human asks this turn (`/merge-s` only).
-- No production deploy.
-- Conflicts on `/merge-s`: skip + report close-vs-restack; never auto-rebase.
+- **No PRs** — no `gh pr create`, no merge queue.
+- No production deploy unless the human asks this turn.
+- No force-push to `main` unless LOCAL allows and the human asked this turn.
 
 ## Docs update (`/docs-update-s`)
 
@@ -47,7 +47,7 @@ Kit PRs: **github-artifact** from `verify` (runs `npm run check:cursor`). Docs/s
 | Kit version | `docs/HARNESS.md`, `docs/JOURNAL.md`, `skills/oneshot-s/SKILL.md` kit line |
 | Agent conventions | This file or `rules/sidestack.mdc` |
 
-## Ship toolchain (`/pr-s`)
+## Ship toolchain (`/push-s`)
 
 From repo root:
 
@@ -55,6 +55,6 @@ From repo root:
 npm run check:cursor
 ```
 
-## Deploy (`/pr-s`)
+## Deploy (`/push-s`)
 
-Feature branch + PR. **`/merge-s`** runs the ship toolchain above, fixes failures, then merges this repo.
+Short-lived agent branch → gate → rebase on **`main`** → **push `main`**. Feature flags per plan-s/LOCAL when product behavior ships.

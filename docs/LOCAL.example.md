@@ -23,20 +23,20 @@ Minimum reads before changing code:
 ## Build constraints (`/build-s`)
 
 - Implement **only** Done when — no drive-by refactors or extra features.
-- **Agents never push or merge `main`** unless the human asks **this turn** — ship via **`/pr-s`** (branch + open PR).
-- **No** full toolchain (`build`, `lint`, tests) until **`/pr-s`** unless LOCAL pins say otherwise. Editor lints OK during build-s/fix-s.
+- **No** full toolchain (`build`, `lint`, tests) until **`/push-s`** unless LOCAL pins say otherwise. Editor lints OK during build-s/fix-s.
+- Push to **`main`** only in **`/push-s`** after review is **clean** and the gate passes (or the human invokes **`/push-s`** this turn).
 - UI changes: stale-response guards, unmount, no duplicate in-flight fetches on touched paths.
-- When Done when is met: list files changed, gaps, then **`/loop-review-fix-s`** (or **`/review-s`** alone; no self-review).
+- When Done when is met: list files changed, gaps, then stop — or **`/loop-review-fix-s`** / **`/oneshot-s`** for review next.
 
-## Proof (`/plan-s`, `/review-s`, `/pr-s`)
+## Proof (`/plan-s`, `/review-s`, `/push-s`)
 
-App repos using sidestack **must** ship a verify workflow (install copies `templates/github/verify-app.yml` → `.github/workflows/verify.yml` if missing). Product PRs prove with the **github-artifact**, not Vercel-green alone.
+App repos using sidestack **must** ship a verify workflow (install copies `templates/github/verify-app.yml` → `.github/workflows/verify.yml` if missing). Product ships prove with **github-artifact** on the **`main` commit**, not host-green alone.
 
 | Field | Pin |
 |-------|-----|
 | CI workflow | `.github/workflows/verify.yml` |
 | Artifact name | `verify-proof` (or rename here + in the workflow) |
-| Cloud agent | Cursor cloud agent capture on PR when UI/taste CI cannot cover; author-local video does **not** approve |
+| Cloud agent | Screenshot/video on commit when UI/taste CI cannot cover; author-local-only does not count |
 
 **github-artifact** = default for app/product behavior. **cloud-agent-video** = add-on for flows CI cannot see. **command** for CLI-only. **diff is the proof** for docs/skills/kit prose only.
 
@@ -44,6 +44,7 @@ App repos using sidestack **must** ship a verify workflow (install copies `templ
 
 Extend only what this repo needs, e.g.:
 
+- **No PRs**
 - No production deploy CLI unless asked this turn
 - No paid/third-party generators unless asked this turn
 - No fetching localhost (if owner verifies UI manually)
@@ -56,7 +57,7 @@ Extend only what this repo needs, e.g.:
 | Agent / harness conventions | This `LOCAL.md` or `docs/AGENTS.md` |
 | Shipped feature with gaps worth tracking | Repo session journal (if you keep one) |
 
-## Ship toolchain (`/pr-s`)
+## Ship toolchain (`/push-s`)
 
 From repo root, run what this project uses, e.g.:
 
@@ -64,10 +65,10 @@ From repo root, run what this project uses, e.g.:
 npm run build && npm run lint
 ```
 
-Or `cargo test`, `go test ./...`, etc. Fail → back to build-s/fix-s, then `/pr-s` again.
+Or `cargo test`, `go test ./...`, etc. Fail → back to build-s/fix-s, then `/push-s` again.
 
-## Deploy (`/pr-s`)
+## Deploy (`/push-s`)
 
-**Agents:** feature branch + commit + `gh pr create` (or update PR). **Never** `git push origin main` or merge unless the human explicitly asks **this turn**.
+**Agents:** optional short-lived branch → gate → rebase on **`main`** → **push `main`**. **No PRs.**
 
-**Humans:** merge PR → default branch → your host deploys from there.
+**Humans:** host deploys from **`main`** per your pipeline. New product behavior behind feature flags when LOCAL or plan-s require it.

@@ -3,7 +3,7 @@ description: sidestack agent defaults
 alwaysApply: true
 ---
 
-sidestack kit: `/oneshot-s` and `setup-s` … `pr-s` in `.cursor/skills/`. Review loop: `/loop-review-fix-s`. Repo pins: `harness/LOCAL.md`. Kit index (if present): `docs/HARNESS.md`. Not Cursor `/review` or `/goal`.
+sidestack kit: `/oneshot-s` and `setup-s` … `push-s` in `.cursor/skills/`. Review loop: `/loop-review-fix-s`. Repo pins: `harness/LOCAL.md`. Kit index (if present): `docs/HARNESS.md`. Not Cursor `/review` or `/goal`.
 
 **Separate jobs:** plan does not implement; build does not review; review does not author; fix only surviving review rows.
 
@@ -15,10 +15,10 @@ sidestack kit: `/oneshot-s` and `setup-s` … `pr-s` in `.cursor/skills/`. Revie
 
 **Spend:** minimum that meets Done when—not cheap globally; match review depth to stakes (`.cursor/skills/oneshot-s/principles.md`).
 
-**Toolchain:** build/lint/tests only on **`/pr-s`** unless `harness/LOCAL.md` says otherwise.
+**Toolchain:** build/lint/tests only on **`/push-s`** unless `harness/LOCAL.md` says otherwise.
 
-**Proof:** Plan-s writes **done-when**. App/product PRs default to **github-artifact** (`verify` workflow → `verify-proof`). UI taste may also need **cloud-agent-video**. **`/pr-s`** always reports a **Test** link; may **`gh pr review --approve`** when review is clean and proof matches—**never** merge unless the human asks this turn.
+**Proof:** Plan-s writes **done-when**. App/product ships default to **github-artifact** (`verify` workflow → `verify-proof`). UI taste may also need **cloud-agent-video**. **`/push-s`** always reports a **Test** link.
 
-**Ship (hard rule):** Agents **never** push `main`, **never** merge PRs, unless the human explicitly asks **this turn**. **`/pr-s`** = prove, feature branch, **open PR** (approve when eligible). **`/merge-s`** is the only merge path: current git repo only, run that repo's checks, fix and update docs if they fail, then merge. Never another repo. Conflicts → skip + report close-vs-restack; do **not** auto-rebase.
+**Ship (hard rule):** **No PRs.** **`/push-s`** = gate (toolchain + proof) → rebase → **push `main`**. Review runs in **`/loop-review-fix-s`** before push. **`/oneshot-s`** auto-chains through **`/push-s`** on a ship run; lone phase skills stop at their exit. No production deploy unless the human asks **this turn**.
 
-**Ship runs:** **`/oneshot-s`** only — with Sure, run build → loop-review-fix → docs-update → **`pr-s`** without stopping early. Lone **`/plan-s`**, **`/build-s`**, etc. do **their job and stop**; they do not chain. That oneshot ask authorizes feature-branch commit + PR open; still never push/merge `main` unless asked this turn.
+**Ship runs:** **`/oneshot-s`** only — with Sure, run build → loop-review-fix → docs-update → **`/push-s`** without stopping early. That oneshot ask authorizes commit + push to **`main`** when the gate passes.
