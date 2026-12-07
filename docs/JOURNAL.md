@@ -6,6 +6,13 @@
 
 ---
 
+## 2.4.1 — 2026-12-07
+
+- **README:** What’s new through **2.4.1**; ten skills consistent; no em-dash slop.
+- **tiktok-brain** removed from kit (personal rule/skill → private repo `sid-venkatesh/tiktok-brain`).
+- **GitHub About:** description + topics (`cursor`, `agents`, `harness`).
+- **Plugin manifest:** `.cursor-plugin/marketplace.json` aligned to **2.4.1**, ten skills, push `main` (no PR).
+
 ## 2.4.0 — 2026-12-07
 
 - **Ship:** **`/push-s`** only — CI gate, then **push `main`**; **`/pr-s`** and **`/merge-s`** removed. Review before push (no PR workflow). Pins: `LOCAL.md`, `sidestack.mdc`, `HARNESS.md`, `README.md`.

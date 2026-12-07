@@ -29,7 +29,7 @@ Repos / files: <only what the new chat must open>
 
 ## Rules
 
-- `/tiktok-brain-s`: short lines, plain words, no essay.
+- Keep the export short: plain words, no essay.
 - Max ~15 lines inside the fence. Cut ruthlessly.
 - Prefer links (`main` commit, branch) over history.
 - Do **not** paste old tool logs, diffs, or “we tried X then Y”.
