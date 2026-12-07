@@ -6,6 +6,10 @@
 
 ---
 
+## 2.3.2 — 2026-12-07
+
+- **Phase chaining:** only **`/oneshot-s`** auto-runs plan → build → review loop → docs → PR; every other `-s` skill stops at its own exit (`principles.md`, `sidestack.mdc`, phase skills).
+
 ## 2.3.1 — 2026-12-03
 
 - Rename skills to **`-s` suffix**: `/tiktok-brain-s`, `/chat-handoff-s` (all kit skills use `-s`).

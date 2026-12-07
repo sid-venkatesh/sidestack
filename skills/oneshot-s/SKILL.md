@@ -9,15 +9,17 @@ disable-model-invocation: true
 
 # oneshot-s
 
-Kit **2.3.1**. Index: `docs/HARNESS.md` when present (sidestack kit repo); else project README. Pins: `harness/LOCAL.md` (per project).
+Kit **2.3.2**. Index: `docs/HARNESS.md` when present (sidestack kit repo); else project README. Pins: `harness/LOCAL.md` (per project).
 
 This is the main entry. `/setup-s`, `/plan-s`, `/build-s`, `/loop-review-fix-s`, `/review-s`, `/fix-s`, `/docs-update-s`, `/pr-s`, and `/merge-s` also work alone. `/merge-s` is not a ship-loop phase.
+
+**Only `/oneshot-s` auto-chains phases.** When the human invokes any other `-s` skill by name, run **that skill only**, hit its exit, and **stop** — do not Read or follow the next phase unless the human invokes `/oneshot-s` (or starts a new ship run with `/oneshot-s`).
 
 Read [principles.md](./principles.md) when a phase needs a named rule.
 
 ## Call a child
 
-A phase runs only after you Read the phase skill and follow it. **Cursor:** `.cursor/skills/<phase>/SKILL.md`. **Canonical source:** `skills/<phase>/SKILL.md` (edit there; run `npm run sync:cursor` in this repo). Do not run from memory. Do not skip a phase. The next phase starts only when this phase's exit is true.
+A phase runs only after you Read the phase skill and follow it. **While orchestrating oneshot**, after a phase exits, continue to the next ship-loop phase when the table below says so. **Cursor:** `.cursor/skills/<phase>/SKILL.md`. **Canonical source:** `skills/<phase>/SKILL.md` (edit there; run `npm run sync:cursor` in this repo). Do not run from memory. Do not skip a phase. The next phase starts only when this phase's exit is true.
 
 You create the todo list. After the fit is **Sure**, write one todo per phase for this PR, then add build checklist items from plan-s **task shape** (from `build-s/<shape>.md` headings). Mark todos yourself. Freeze goal, done-when, proof, task shape, and **Review rigor** from plan-s.
 
@@ -59,12 +61,9 @@ Read and follow `plan-s` on the **plan** slot.
 
 ## Ship completion (hard)
 
-You are in a **ship run** when either:
+You are in a **ship run** only when the human invokes **`/oneshot-s`** with a shippable goal and plan fit is **Sure** (after setup + plan inside that oneshot run).
 
-- the human invokes **`/oneshot-s`** with a shippable goal and plan fit is **Sure**, or
-- plan fit is already **Sure** and the human says **build** / **get it done** / **ship** / **`/build-s`** for that plan.
-
-On a ship run: run **build → loop-review-fix → docs-update → pr-s** through **`pr-s`** exit (PR URL). **Do not** stop after build, docs, or a local summary waiting for another human command.
+On a ship run: run **build → loop-review-fix → docs-update → pr-s** through **`pr-s`** exit (PR URL). **Do not** stop after build, docs, or a local summary waiting for another human command. A lone **`/build-s`** or **“ship”** after **`/plan-s`** alone does **not** start a ship run — the human must invoke **`/oneshot-s`** (or invoke each phase skill in order themselves).
 
 | Allowed stop | When |
 |--------------|------|
@@ -72,7 +71,7 @@ On a ship run: run **build → loop-review-fix → docs-update → pr-s** throug
 | After `loop-review-fix-s` | Exit **stopped** (say why); no PR |
 | After `pr-s` | PR opened (or updated); report URL |
 
-Human rules like “do not commit unless asked” **do not** block **`/pr-s`** on a ship run — **oneshot or post-Sure build is the ask**. Still **never** push `main`, merge, or deploy unless the human asks **this turn**.
+Human rules like “do not commit unless asked” **do not** block **`/pr-s`** on a **ship run** — invoking **`/oneshot-s`** through **Sure** is that ask. Still **never** push `main`, merge, or deploy unless the human asks **this turn**.
 
 Skipping a phase, skipping the review loop, or “leaving changes uncommitted” without **stopped** is a skill violation, not frugality.
 

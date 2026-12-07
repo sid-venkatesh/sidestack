@@ -26,8 +26,9 @@ High → medium → low (one-liners). Disagree → **Skipped** + reason.
 - Re-run the proof the plan named when there is one.
 - No full toolchain until `/pr-s`. ReadLints OK.
 
-## 3. Report
+## 3. Exit (stop here)
 
-**Fixed** / **Skipped** / **Still open**.
+Report **Fixed** / **Skipped** / **Still open**. **Stop.** Do not invoke review, loop, docs-update, or pr-s.
 
-**Next:** `/review-s`, or let **`/loop-review-fix-s`** run the next pass. No docs-update-s/pr-s until the loop is **clean**. After 3 review passes with findings, stop and report.
+- Inside **`/loop-review-fix-s`** → return to the loop for the next pass.
+- Invoked alone → one-line hint only (`/review-s` or `/loop-review-fix-s`). No docs-update or pr-s until a **clean** loop (via loop or oneshot).

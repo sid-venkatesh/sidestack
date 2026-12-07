@@ -120,10 +120,10 @@ When fit is **Sure** and task shape is **bug**, **feature**, **refactor**, or **
 
 Constraints, not line-by-line tech. **small** vs **wide**. Wide = several PRs.
 
-## 6. Handoff
+## 6. Exit (stop here)
 
 **look** → answer and stop.
 
 **Not sure** → stop (show visual; wait).
 
-**Sure** → **`/build-s`** for the **first PR only** (no code in plan-s).
+**Sure** → output the frozen plan (first PR if several). **Stop.** No code in plan-s. Do **not** invoke build-s — only **`/oneshot-s`** continues to build after this exit.

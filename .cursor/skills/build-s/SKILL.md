@@ -35,6 +35,6 @@ From `harness/LOCAL.md` **Build constraints**:
 - UI/runtime guards on changed paths when LOCAL requires them.
 - **No** full toolchain until **`/pr-s`**. ReadLints OK.
 
-## 3. Done
+## 3. Exit (stop here)
 
-Done-when met → list files changed, gaps, then **`/loop-review-fix-s`** or **`/review-s`** (no self-review).
+Done-when met → list files changed and gaps. **Stop.** Do not invoke review or loop — only **`/oneshot-s`** (or the human invoking **`/loop-review-fix-s`** / **`/review-s`**) runs review next.

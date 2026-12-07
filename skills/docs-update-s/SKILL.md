@@ -1,7 +1,8 @@
 ---
 name: docs-update-s
 description: >-
-  sidestack /docs-update-s — update docs after review-s passes. Part of /oneshot-s.
+  sidestack /docs-update-s — update docs after review passes. Callable alone;
+  only /oneshot-s chains to pr-s.
 disable-model-invocation: true
 ---
 
@@ -13,7 +14,7 @@ After **No findings**. No build/lint.
 
 ## 0. Goal check
 
-Goal fully true? Else back to fix-s/build-s.
+Goal fully true? If not, **stop** and report — do not invoke fix-s or build-s unless the human asks this turn.
 
 ## 1. Docs (if behavior changed)
 
@@ -27,8 +28,6 @@ Per `harness/LOCAL.md` **Docs update**:
 
 Do not edit `skills/*-s` or shared `docs/HARNESS.md` unless the human asked. Kit passes may update `docs/JOURNAL.md`.
 
-## 2. Report
+## 2. Exit (stop here)
 
-Goal pass/fail; docs touched or **none**.
-
-**Next:** `/pr-s`.
+Goal pass/fail; docs touched or **none**. **Stop.** Do not invoke **`/pr-s`** — only **`/oneshot-s`** continues to pr-s after this exit.
