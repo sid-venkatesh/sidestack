@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 **Job:** align on **what it looks like and how it works**. **Not:** implement, review, or ship. No product code. No full toolchain.
 
-Run on the **`plan`** slot from `~/.cursor/rules/sidestack-setup.mdc`: **inherit** in this chat, else one subagent with that slug and this skill.
+Run in this chat (**inherit** the chat model). Review depth pins live in `harness/LOCAL.md` (**review place**, **review count**).
 
 Read [principles.md](../oneshot-s/principles.md) when a rule would change the plan.
 
@@ -72,7 +72,7 @@ Pick one:
 | **refactor** | Same behavior, different structure |
 | **perf** | Measured slowness or resource use |
 
-On **included-only** subscriptions (see setup file): treat **perf** as **bug** or **feature** with a measured done-when. Do not require trace tooling the user cannot afford.
+When spend must stay lean: treat **perf** as **bug** or **feature** with a measured done-when. Do not require trace tooling the user cannot afford.
 
 **Data shape** (types, modules) is for **build-s**, not the visual plan — only note it after human confirm if a boundary must be frozen.
 
@@ -105,9 +105,9 @@ Read `harness/LOCAL.md` **Proof** when present.
 
 When fit is **Sure** and task shape is **bug**, **feature**, **refactor**, or **perf**:
 
-- If **proof** is **github-artifact** or **cloud-agent-video**: attested proof; `review count` from setup.
+- If **proof** is **github-artifact** or **cloud-agent-video**: attested proof; `review count` from `harness/LOCAL.md`.
 - If **proof** is **command** or product code without CI/cloud artifact path: **review count: 2** + **fresh subagent** until LOCAL defines an artifact path.
-- Docs/skills only: follow setup; **diff is the proof**.
+- Docs/skills only: follow LOCAL; **diff is the proof**.
 
 **look** / **Not sure:** omit **Review rigor**.
 

@@ -113,7 +113,7 @@ async function main() {
   console.log(`  harness/LOCAL.md   ${localNote}`);
   console.log(`  .github/workflows/verify.yml   ${verifyNote}`);
   console.log(
-    "Next: edit harness/LOCAL.md (ship toolchain + Proof pins), run /setup-s once, then /oneshot-s.",
+    "Next: edit harness/LOCAL.md (ship toolchain, Proof, review place/count), then /oneshot-s.",
   );
 }
 

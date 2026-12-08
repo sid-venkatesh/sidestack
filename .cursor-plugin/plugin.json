@@ -1,7 +1,7 @@
 {
   "name": "sidestack",
-  "version": "2.4.1",
-  "description": "Minimal Cursor agent harness: /oneshot-s router, ten skills, skeptical review, gate and push main (no PRs).",
+  "version": "2.4.2",
+  "description": "Minimal Cursor agent harness: /oneshot-s router, nine skills, skeptical review, gate and push main (no PRs).",
   "author": {
     "name": "sid-venkatesh"
   },

@@ -12,10 +12,10 @@ disable-model-invocation: true
 
 No new features. No multi-file refactors (fix-s). **No build, no lint** except repro commands named in the plan or proof.
 
-Read `~/.cursor/rules/sidestack-setup.mdc` for **`review place`**.
+Read `harness/LOCAL.md` for **`review place`** (default **same chat** if missing).
 
-- **same chat** or file missing — review here.
-- **fresh subagent** — one subagent with this skill and the review brief only. If **`review`** is a slug, set subagent `model` to that slug. If **`review`** is **inherit**, omit `model`. One reviewer. No panel.
+- **same chat** or pin missing — review here.
+- **fresh subagent** — one subagent with this skill and the review brief only (goal, done-when, proof, `git diff`). No build narrative. One reviewer. No panel.
 
 ## 0. Anchor
 

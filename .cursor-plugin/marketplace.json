@@ -10,8 +10,8 @@
     {
       "name": "sidestack",
       "source": ".",
-      "description": "Ten *-s skills with /oneshot-s: plan, build, review loop, docs, gate and push main (no PRs).",
-      "version": "2.4.1",
+      "description": "Nine *-s skills with /oneshot-s: plan, build, review loop, docs, gate and push main (no PRs).",
+      "version": "2.4.2",
       "homepage": "https://github.com/sid-venkatesh/sidestack",
       "repository": "https://github.com/sid-venkatesh/sidestack",
       "license": "MIT",

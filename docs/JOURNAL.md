@@ -6,6 +6,11 @@
 
 ---
 
+## 2.4.2 — 2026-12-08
+
+- **Removed `/setup-s`.** Model slots were dead weight (chat model + inherit). **review place** and **review count** live in `harness/LOCAL.md`.
+- Skills/docs/README no longer mention `sidestack-setup.mdc`.
+
 ## 2.4.1 — 2026-12-07
 
 - **README:** What’s new through **2.4.1**; ten skills consistent; no em-dash slop.

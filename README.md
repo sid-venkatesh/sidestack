@@ -4,7 +4,7 @@
 
 Give the agent a **goal**; plan-s writes **done-when** and **proof** (you only answer when the plan is ambiguous). It builds, review-fixes in a loop, updates docs, then **`/push-s`**: toolchain gate → **push `main`**. **No PRs.**
 
-**Kit version:** [2.4.1](docs/HARNESS.md) · **Changelog:** [docs/JOURNAL.md](docs/JOURNAL.md) · **Community:** [Discussions](https://github.com/sid-venkatesh/sidestack/discussions)
+**Kit version:** [2.4.2](docs/HARNESS.md) · **Changelog:** [docs/JOURNAL.md](docs/JOURNAL.md) · **Community:** [Discussions](https://github.com/sid-venkatesh/sidestack/discussions)
 
 ---
 
@@ -34,9 +34,9 @@ In **your app**, install the plugin or run the install script. You get skills, r
 | Full pstack bills | **Budget-aware setup:** `review count` 1 by default; opt-in second reviewer on pass 1 when stakes need it. |
 | Cheapest tokens always | **Minimum spend that meets Done when:** not cheap globally; scale review depth to the work. |
 
-Inspired by pstack’s discipline, rewritten for Cursor plans, ten skills, and a single **`/oneshot-s`** router. Procedure detail inside the skills is MIT-adapted from pstack (see [Attribution](#attribution)).
+Inspired by pstack’s discipline, rewritten for Cursor plans, nine skills, and a single **`/oneshot-s`** router. Procedure detail inside the skills is MIT-adapted from pstack (see [Attribution](#attribution)).
 
-**Cursor-first.** Skills are plain markdown; `/setup-s` writes model slots to `~/.cursor/rules/sidestack-setup.mdc`. The phases are not Cursor-specific; they port to other agent hosts if you replace setup pins.
+**Cursor-first.** Skills are plain markdown; **review place** / **review count** live in `harness/LOCAL.md` (no setup skill). Phases port to other hosts via LOCAL pins.
 
 ---
 
@@ -55,11 +55,10 @@ node sidestack/scripts/install-into-app.mjs .   # only harness/LOCAL.md if you a
 node sidestack/scripts/install-into-app.mjs /path/to/your-app
 ```
 
-4. Edit **`harness/LOCAL.md`** (ship toolchain, paths, don’t-dos).
-5. Run **`/setup-s`** once (plan, build, review slots + **`review count`**).
-6. Start **`/oneshot-s`** from the `/` menu.
+4. Edit **`harness/LOCAL.md`** (ship toolchain, paths, **review place** / **review count**, don’t-dos).
+5. Start **`/oneshot-s`** from the `/` menu.
 
-**B. Copy only.** Clone sidestack and run `node scripts/install-into-app.mjs /path/to/your-app` (same steps 4–6).
+**B. Copy only.** Clone sidestack and run `node scripts/install-into-app.mjs /path/to/your-app` (same steps 4–5).
 
 **Kit dev** in this repo: `npm run sync:cursor` refreshes `.cursor/` for local editing.
 
@@ -81,8 +80,7 @@ Read-only questions use the same skill. It stops after **`/plan-s`** with an ans
 
 ```mermaid
 flowchart LR
-  A["/oneshot-s"] --> B["/setup-s"]
-  B --> C["/plan-s"]
+  A["/oneshot-s"] --> C["/plan-s"]
   C --> D["/build-s"]
   D --> E["/loop-review-fix-s"]
   E --> F["/docs-update-s"]
@@ -93,12 +91,11 @@ You can run any phase alone. Each stops at its own exit. Only **`/oneshot-s`** a
 
 ---
 
-## Skills (ten)
+## Skills (nine)
 
 | Skill | Role |
 |-------|------|
 | `/oneshot-s` | Router |
-| `/setup-s` | Cursor plan; plan/build/review slots and **`review count`** |
 | `/plan-s` | Task shape, slice list, done-when, proof, review rigor |
 | `/build-s` | Implement (bug / feature / refactor procedures) |
 | `/loop-review-fix-s` | Loop review then fix until **clean** or **stopped** |
@@ -140,6 +137,7 @@ Deeper rules: [`skills/oneshot-s/principles.md`](skills/oneshot-s/principles.md)
 
 Recent releases ([`docs/JOURNAL.md`](docs/JOURNAL.md)):
 
+- **2.4.2:** Removed **`/setup-s`**; review pins in LOCAL.
 - **2.4.1:** README/plugin polish; **tiktok-brain** moved out of the kit; GitHub About + topics.
 - **2.4.0:** **No PRs.** **`/push-s`** gates toolchain + proof, then **push `main`**; **`/pr-s`** and **`/merge-s`** removed.
 - **2.3.2:** Only **`/oneshot-s`** auto-chains phases; every other `-s` skill stops at its exit.
@@ -159,7 +157,7 @@ Issues and PRs welcome for kit bugs and doc fixes.
 
 ## Attribution
 
-Procedure detail inside the skills is **adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack)** by Lauren Tan (MIT). sidestack rewrites that material for ten skills, Cursor plan budgets, and `review count`. It does not ship the pstack plugin.
+Procedure detail inside the skills is **adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack)** by Lauren Tan (MIT). sidestack rewrites that material for nine skills, Cursor plan budgets, and `review count`. It does not ship the pstack plugin.
 
 Early versions grew from a personal-site agent kit (history in JOURNAL).
 

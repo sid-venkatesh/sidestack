@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 **Job:** implement. **Not:** plan, review, or ship.
 
-Run on the **`build`** slot from `~/.cursor/rules/sidestack-setup.mdc`: **inherit** in this chat, else one subagent with that slug and this skill.
+Run in this chat (**inherit** the chat model). Review depth pins live in `harness/LOCAL.md` (**review place**, **review count**).
 
 ## 0. Contract
 

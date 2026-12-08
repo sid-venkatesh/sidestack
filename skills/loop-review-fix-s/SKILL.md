@@ -22,13 +22,13 @@ Do not shrink done-when between passes.
 
 ## 1. Budget
 
-Read `~/.cursor/rules/sidestack-setup.mdc` for **`review`**, **`review place`**, **`review count`**.
+Read `harness/LOCAL.md` for **`review place`** and **`review count`** (defaults: **same chat**, **1**).
 
-- **review-s** — review slot + review place. Fresh subagent gets only: goal, done-when, proof, `git diff`. No build narrative.
-- **fix-s** — **build** slot.
-- **review count** defaults to **1** if the line is missing.
+- **review-s** — honor **review place**. Fresh subagent gets only: goal, done-when, proof, `git diff`. No build narrative.
+- **fix-s** — this chat (**inherit**).
+- **review count** defaults to **1** if the pin is missing.
 
-**Docs-only** applies only when **every** change in scope is docs, kit markdown under `docs/`, or skills prose—then force **review count: 1** for this loop even if setup says 2. Mixed product-code + docs diffs follow plan **Review rigor** and setup; do not skim code because part of the slice is markdown.
+**Docs-only** applies only when **every** change in scope is docs, kit markdown under `docs/`, or skills prose—then force **review count: 1** for this loop even if LOCAL says 2. Mixed product-code + docs diffs follow plan **Review rigor** and LOCAL; do not skim code because part of the slice is markdown.
 
 If the brief includes **review rigor waived**, pass 1 may stay at one reviewer; say so in the report. Waive does not excuse skipping evidence on product code.
 
