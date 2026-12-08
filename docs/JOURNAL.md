@@ -10,6 +10,7 @@
 
 - **Removed `/setup-s`.** Model slots were dead weight (chat model + inherit). **review place** and **review count** live in `harness/LOCAL.md`.
 - Skills/docs/README no longer mention `sidestack-setup.mdc`.
+- Follow-up: `loop-review-fix-s` pass 2/3 wording now reads LOCAL **review place** (not “setup says”).
 
 ## 2.4.1 — 2026-12-07
 
