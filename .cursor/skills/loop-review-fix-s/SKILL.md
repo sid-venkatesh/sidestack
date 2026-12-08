@@ -55,7 +55,7 @@ You own the todos.
 - **No findings** → exit **clean**.
 - Surviving high/medium **yes** rows → **fix-s**, then another review pass.
 
-**Pass 2 and 3:** always **one** reviewer (fresh if setup says fresh subagent), even when `review count` was 2 on pass 1. Do not re-litigate with a panel after a fix.
+**Pass 2 and 3:** always **one** reviewer (fresh if LOCAL **review place** is **fresh subagent**), even when `review count` was 2 on pass 1. Do not re-litigate with a panel after a fix.
 
 ### Stop without clean
 
